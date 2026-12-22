@@ -81,6 +81,12 @@ dependencies and increases compilation time. Where possible, a forward class dec
 and the \#include directive is placed in the implementation file. Also, there is no need to include a standard library
 header that is already included by the Basics header (see \ref DevCodingStyleUsing).
 
+A forward class declaration does not suffice for the type of an object held by a \c std::unique_ptr data member of a
+simulation item, even if the destructor of the simulation item is defined in the implementation file. The reason is that
+the macros in the ItemInfo.hpp header define the constructor in the header file, and a constructor must be able to
+destroy the data members in case an exception is thrown. The header file of the simulation item must therefore include
+the header file that defines the type of the object.
+
 \#include directives are placed in the beginning of each file as a single block, i.e. without any intervening empty
 lines. They are sorted automatically by the source code formatter, see \ref DevCodingStyleFormat.
 
@@ -286,6 +292,11 @@ initializes the data at program startup, before multiple threads are spawned. In
 finalize function, to be called before program termination, so that all resources are cleaned up. This is unfortunately
 not (trivially) possible in the scenario using the \c std::call_once() function.
 
+To provide a separate copy of a data member for each execution thread, use the ThreadLocalMember class template. When
+using the \c thread_local keyword directly in a class template, declare the variable inside a function rather than as a
+static data member if it needs initialization at run time. The initialization code of such a static data member may be
+discarded by link-time optimization while it is still being used by other code, in which case linking the program fails.
+
 \subsection DevCodingLangCast Data types and casting
 
 Use \c size_t rather than \c int for indices. Avoid mixing signed and unsigned types in assignments and comparisons.
@@ -307,6 +318,22 @@ them with \c int leads to silent narrowing conversions. Reserve these types for 
 representation matters: to reduce the memory footprint of large data structures, to match the layout of an external
 binary format, or where an external interface requires them. When storing values in such a type, make sure the values
 are guaranteed to fit, if necessary through an explicit check.
+
+\subsection DevCodingLangFloat Floating point calculations
+
+Guard a division against a divisor that can be zero for valid input. Even if this seems unlikely for a realistic model,
+it does happen for a symmetric model, for a model with a single spatial cell, or for a cell without any material. There
+are two typical cases:
+
+ - A bin index calculated as \c (x-min)/(max-min), when all values are equal, so that \c max equals \c min. In this
+   case, assign all values to the first bin.
+
+ - A weighted average, or a set of weights normalized to unity, when the sum of the weights is zero. In this case, use a
+   value of zero, or another value that is meaningful in the given context.
+
+Without such a guard, the calculation yields 0/0, i.e. NaN, usually without any error message. Converting a NaN to an
+integer, as for a bin index, is undefined behavior. Furthermore, a single NaN in a sum causes the complete sum to become
+NaN, so that all other contributions are lost.
 
 \subsection DevCodingLangPoin Raw and smart pointers
 
