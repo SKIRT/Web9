@@ -19,6 +19,14 @@ exceptions to this rule are:
    code is built with support for multi-processing. Again, the MPI-specific code portions are guarded by conditional
    compilation directives.
 
+ - The implementation of the H5Core namespace (\em not its interface!), which contains any calls to the optional HDF5
+   library if the code is built with support for HDF5 input and output files. The HDF5-specific code portions are also
+   guarded by conditional compilation directives. All other code accesses HDF5 files through the H5Lib class.
+
+ - The Prefetch namespace, which asks the processor to load memory into its cache through a function that is built into
+   some compilers but is not part of standard C++. Its header file contains conditional compilation directives because
+   these functions must be inlined to be useful. For other compilers, they do nothing.
+
 This subsection is about external, platform-level dependencies. For dependencies between the project's own modules,
 which must never be circular, see \ref DevDependencies.
 
@@ -71,14 +79,15 @@ constant definitions.
 The exceptions to this rule are:
  - The ItemInfo.hpp header and its users, which employ macro definitions to generate the code and metadata related to
    discoverable SMILE properties.
- - The implementation of the System class, which uses conditional compilation for adjusting to the current host system.
+ - The implementation of the System class and the Prefetch namespace, which use conditional compilation for adjusting
+   to the current host system.
  - The implementation (\em not the interface) of a very small number of classes that support build-time options
    through conditional compilation. For example, the ProcessManager class
    is implemented differently when the code is built with support for MPI.
 
 Unnecessary \#include directives are avoided, especially in header files because their inclusion propagates
 dependencies and increases compilation time. Where possible, a forward class declaration is used in the header file
-and the \#include directive is placed in the implementation file. Also, there is no need to include a standard library
+and the \#include directive is placed in the implementation file. Also, do not include a standard library
 header that is already included by the Basics header (see \ref DevCodingStyleUsing).
 
 A forward class declaration does not suffice for the type of an object held by a \c std::unique_ptr data member of a
@@ -94,7 +103,7 @@ Forward class declarations are placed just after the \#include directives, and t
 
 \subsection DevCodingStyleUsing 'using' directives and declarations
 
-The Basics header file is included directly or indirectly in all program units. This header includes the headers for
+The Basics header file is included directly or transitively in all program units. This header includes the headers for
 some frequently-used standard library facilities. In addition, it copies the types \c std::size_t, \c std::string, and
 \c std::vector, and the functions \c std::abs, \c std::min, and \c std::max to the global namespace so that the \c std
 prefix can be omitted.
@@ -115,6 +124,9 @@ The code adheres to the following naming conventions:
   - getters and setters are named for the property: \c _property leads to \c property() and \c setProperty()
   - function names other than getters usually start with a verb, as in \c createPackage() or \c run()
   - preprocessor macro names (used only in exceptional cases) have all-uppercase names, as in \c ITEM_PROPERTY
+
+As an exception, it is allowed to name local variables or data members for the physical quantity being represented,
+e.g. T for temperature or Tmin for minimum temperature.
 
 \subsection DevCodingStyleDataMem Data members
 
@@ -299,7 +311,7 @@ discarded by link-time optimization while it is still being used by other code, 
 
 \subsection DevCodingLangCast Data types and casting
 
-Use \c size_t rather than \c int for indices. Avoid mixing signed and unsigned types in assignments and comparisons.
+Prefer \c size_t over \c int for indices. Avoid mixing signed and unsigned types in assignments and comparisons.
 If you must, use explicit casting (if not, many compilers generate warnings for such mixing).
 
 Avoid casting in general. In any case, never use C-style casts. Instead use the appropriate choice of \c static_cast,
@@ -321,8 +333,11 @@ are guaranteed to fit, if necessary through an explicit check.
 
 \subsection DevCodingLangFloat Floating point calculations
 
+Always use \c double (64-bit) for floating point values rather than \c float (32-bit). As the sole exception, 32-bit
+floating point values may be written to binary output formats such as FITS data frames.
+
 Guard a division against a divisor that can be zero for valid input. Even if this seems unlikely for a realistic model,
-it does happen for a symmetric model, for a model with a single spatial cell, or for a cell without any material. There
+it may happen for a symmetric model, for a model with a single spatial cell, or for a cell without any material. There
 are two typical cases:
 
  - A bin index calculated as \c (x-min)/(max-min), when all values are equal, so that \c max equals \c min. In this
@@ -341,7 +356,7 @@ Use the keyword \c nullptr rather than 0 or NULL to represent a null pointer.
 
 Avoid direct use of the \c new and \c delete operators by employing the appropriate standard library facilities.
 
-Rather than C-style arrays, use \c std::array (if the size is known at compile time) or \c std::vector (if the
+Rather than C-style arrays, prefer \c std::array (if the size is known at compile time) or \c std::vector (if the
 size can vary at run-time).
 
 Use \c std::unique_ptr to represent exclusive ownership of an object on the heap, and use \c std::make_unique() to
@@ -375,7 +390,7 @@ Never return a reference or a pointer to a local object.
 
 For simple types such as \c double, \c int, or \c std::string, it is usually better to use an explicit type name
 in the declaration to avoid confusing the reader. However, in many other situations \c auto type declarations
-help to reduce typing and make the code more readable.
+help to make the code more readable.
 
 For example, when constructing a new object on the heap as in the following code, there is no need to repeat the type
 of the resulting smart pointer in the variable declaration; it is obvious to both humans and compilers:
@@ -406,6 +421,15 @@ this case, the code would not compile without the ampersand because a \c std::un
 objects the code would compile but might not achieve the desired effect: the loop body would modify a copy of each
 object rather than the objects in the container themselves. As a general rule, use pass by value (\c auto), pass by
 non-const reference (\c auto\&), or pass by constant reference (\c const \c auto\&) as you would for function arguments.
+
+As a third example, \c auto is required when storing a lambda expression in a variable, because each lambda expression
+has its own unique type without a name. This is useful, for example, to define a small local function that is called
+more than once (see also \ref DevCodingLangLamb):
+
+\verbatim
+auto percentage = [](double x) { return StringUtils::toString(x * 100., 'f', 2) + "%"; };
+log->info("Absorbed: " + percentage(absorbed) + " -- Escaped: " + percentage(escaped));
+\endverbatim
 
 As a final example, \c auto can hide the complex type of a standard container iterator. Because the iterator is
 needed only inside the \c if statement, it is declared as part of that statement (see \ref DevCodingLangInit):
@@ -467,16 +491,51 @@ classes (no virtual functions) and zero or more \em interfaces (only virtual fun
 When overriding a virtual function, declare it \c override (adding that keyword at the end and dropping the \c virtual
 specifier at the beginning). Never redefine an inherited non-virtual function.
 
-Declare data members private and provide public or protected getters and/or setters to access them.
-
 \subsection DevCodingLangExce Exception handling
 
-Strive for exception-safe code. In other words, leak no resources and don't leave data structures
-in an invalid state when an exception is thrown.
+To report an error from which the program cannot recover, throw a fatal error through the FATALERROR macro, which adds
+the source code location and a call stack overview to the message:
 
-Throw exceptions by value and catch them by reference.
+\verbatim
+if (!in) throw FATALERROR("Could not open the input file " + filepath);
+\endverbatim
 
-Prevent exceptions from leaving destructors.
+Provide a concise message that tells the user what is wrong, including any relevant names and values. A fatal error can
+be thrown from anywhere, including from the body of a parallel loop. It is caught at the top level of the program, which
+reports the message and ends the program.
+
+Never throw an exception of any other type. If a third-party library throws its own exceptions, catch these right where
+the library is called, and throw a fatal error instead. The standard library may throw exceptions as well, for example
+when running out of memory. These are also caught at the top level, but their messages are not very helpful, so avoid
+them where possible by verifying the input of a function before calling it.
+
+Don't use exceptions for the regular flow of control: if a function can be expected to fail, let it return a value that
+says so. Don't catch exceptions below the top level, except for one of the following reasons:
+
+ - to replace an exception thrown by a third-party library by a fatal error;
+ - to prevent an exception from leaving a destructor;
+ - to clean up before rethrowing the exception;
+ - to pass an exception from a child thread to the calling thread, because an exception that leaves a thread ends the
+   program immediately. The Parallel subclasses take care of this, so there is no need to do so in the body of a
+   parallel loop.
+
+Always catch exceptions by reference, and rethrow them with <tt>throw;</tt> without an argument. A statement such as
+<tt>throw error;</tt> throws a copy that may lose the actual type and message of the original exception.
+
+Leak no resources when an exception is thrown. To this end, have each resource owned by an object that releases it upon
+destruction, such as a container, a \c std::unique_ptr, or a \c std::unique_lock. Because a fatal error usually ends the
+program, there is no need to restore data structures to their earlier state, as long as they can be safely destroyed.
+
+Never let an exception leave a destructor. Destructors are implicitly \c noexcept, so this would end the program
+immediately, without reporting the error. If an operation at the end of an object's life may fail, such as completing an
+output file, provide a separate function for it, usually called \c close(), and have clients call that function. The
+destructor calls it only if the client did not, and catches and logs any errors. It should skip the operation if
+\c std::uncaught_exceptions() is nonzero, i.e. while another exception is being propagated. See the ColumnOutFile class
+for an example.
+
+Declare move constructors and move assignment operators \c noexcept, because otherwise standard containers may copy
+elements rather than move them. An exception that leaves a \c noexcept function ends the program as well, so don't use
+this specifier for other functions unless they really can't throw.
 
 \subsection DevCodingLangCont Containers
 
@@ -501,7 +560,7 @@ Use constant iterators obtained with \c cbegin() and \c cend() where appropriate
 
 Consider emplacement instead of insertion to avoid extra copying for non-trivial data types. For example, with \c
 std::vector this would mean calling \c emplace_back() rather than \c push_back(). With \c std::unordered_map there is
-an extra benefit: using \c emplace() avoids the need to explicitely create a \c std::pair holding the key/value pair:
+an extra benefit: using \c emplace() avoids the need to explicitly create a \c std::pair holding the key/value pair:
 
 \verbatim
 std::unordered_map<std::string,std::string> map;
