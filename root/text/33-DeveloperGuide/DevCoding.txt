@@ -309,6 +309,18 @@ using the \c thread_local keyword directly in a class template, declare the vari
 static data member if it needs initialization at run time. The initialization code of such a static data member may be
 discarded by link-time optimization while it is still being used by other code, in which case linking the program fails.
 
+Data cached in a \c thread_local or static variable can outlive the object to which the data belongs, because a single
+process may perform several simulations, one after the other or in parallel, on the same execution threads. Never
+identify cached data by the memory address of an object. A later object may be allocated at the same address, so that
+outdated data seems to be valid. Use one of the following solutions instead:
+
+ - Let the object own the cached data for all threads, by using the ThreadLocalMember class template.
+
+ - Along with the cached data, store a number that is never used again for other data. If the data does not change after
+   the setup of a simulation item, use the number returned by the SimulationItem::instanceNumber() function of that
+   item. If the data may change during the simulation, obtain a new number whenever the data becomes outdated. See the
+   SecondarySource::beginPreparation() function for an example.
+
 \subsection DevCodingLangCast Data types and casting
 
 Prefer \c size_t over \c int for indices. Avoid mixing signed and unsigned types in assignments and comparisons.
