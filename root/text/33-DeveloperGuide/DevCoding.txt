@@ -61,7 +61,8 @@ To improve readability and maintainability, it is important to use a consistent 
 
 Each C++ class (or namespace) is contained in its own .hpp and .cpp files, both named for the class.
 Each of these files starts with the standard license template provided as part of the documentation.
-Function implementations in a .cpp file are separated by a line of forward slashes as wide as the license template.
+Function implementations in a .cpp file are separated by a line of forward slashes approximately as wide as the
+license template.
 
 Combining additional classes in the same header or source file is permissible only in extraordinary circumstances.
 For example, a private utility class, used only from within a single class, may sometimes meaningfully be
@@ -117,9 +118,12 @@ or a namespace).
 
 The code adheres to the following naming conventions:
   - all names are in camel case, i.e. each new word starts with a capital, as in \c localVariable or \c MyDerivedClass
-  - class names and enumeration values start with an uppercase letter
+  - class names and enumeration values start with an uppercase letter; the only exceptions are some specialty
+    enumeration values that occur in ski files, such as \c aSil or \c wavelengthmonluminosity, because changing these
+    would make existing ski files invalid
   - function and variable names start with a lowercase letter
-  - the names of class data members (variables declared as part of a class) have an underscore prefix, as in \c _x
+  - the names of class data members (variables declared as part of a class) have an underscore prefix, as in \c _x,
+    except in a structure with only public data members (see \ref DevCodingStyleDataMem)
   - the names of variables with thread_local scope have a \c t_ prefix, as in \c t_cell
   - getters and setters are named for the property: \c _property leads to \c property() and \c setProperty()
   - function names other than getters usually start with a verb, as in \c createPackage() or \c run()
@@ -135,6 +139,10 @@ represented by a data member must be accessed outside the class (including any d
 or setters are provided with protected or public access. This restriction makes it a lot easier to locate all uses of
 (and especially all potential modifications to) the value of a data member. If performance is a concern, the
 implementation for trivial getters and setters may be included inline in the class definition (i.e. in the .hpp file).
+
+As an exception, a type that simply groups a number of related values, for example to return them from a function, may
+be declared as a \c struct with only public data members. The names of these data members need no underscore prefix. A
+type with any private data members is declared as a \c class, and the above rule applies to all of its data members.
 
 For each data member of a class, default initialization is provided in the class definition (i.e. in the .hpp file)
 with the declaration of the data member. For objects of a user-defined type (i.e. a proper class), including most
@@ -281,7 +289,10 @@ constexpr const char* names[] = {"alpha", "beta", "gamma"};
 \endverbatim
 
 Constant integer values part of a public interface are best defined as a scoped enumeration (\c enum \c class).
-Always use scoped enumerations (\c enum \c class) rather than unscoped enumerations (\c enum).
+Use scoped enumerations (\c enum \c class) rather than unscoped enumerations (\c enum). The only exception is an
+enumeration with values that serve as array indices or similar integer identifiers, because a scoped enumeration would
+require a cast at each use. In this case, an unscoped enumeration is allowed if it is declared inside a function, or
+inside an anonymous namespace in a .cpp file, so that its values are not visible elsewhere.
 
 Member functions that don't modify any data members must be declared \c const. In those rare cases where a
 semantically \c const member function does update a data member such as a cached value, compiler errors
@@ -323,8 +334,13 @@ outdated data seems to be valid. Use one of the following solutions instead:
 
 \subsection DevCodingLangCast Data types and casting
 
-Prefer \c size_t over \c int for indices. Avoid mixing signed and unsigned types in assignments and comparisons.
-If you must, use explicit casting (if not, many compilers generate warnings for such mixing).
+Use \c int for the indices of spatial cells, medium components, and wavelength bins, even if such an index refers to an
+element of a standard container. The interfaces of the relevant classes use \c int as well, often with a value of -1 to
+indicate that there is no such item. Use \c size_t for all other indices in a standard container, and for the indices of
+photon packets.
+
+Avoid mixing signed and unsigned types in assignments and comparisons. If you must, use explicit casting (if not, many
+compilers generate warnings for such mixing).
 
 Avoid casting in general. In any case, never use C-style casts. Instead use the appropriate choice of \c static_cast,
 \c const_cast or \c dynamic_cast.
@@ -369,7 +385,8 @@ Use the keyword \c nullptr rather than 0 or NULL to represent a null pointer.
 Avoid direct use of the \c new and \c delete operators by employing the appropriate standard library facilities.
 
 Rather than C-style arrays, prefer \c std::array (if the size is known at compile time) or \c std::vector (if the
-size can vary at run-time).
+size can vary at run-time). As an exception, a C-style array is allowed for a table of constants declared as
+\c constexpr, because its initializer is easier to read, especially for a table with two or more dimensions.
 
 Use \c std::unique_ptr to represent exclusive ownership of an object on the heap, and use \c std::make_unique() to
 construct a new object and return a \c std::unique_ptr to it in one go. When a \c std::unique_ptr goes out of scope, it
@@ -561,9 +578,13 @@ to represent multi-dimensional tables of floating point values with predictable 
 
 In cases where a different data type must be stored, or the array size can't be predicted before use, \c std::vector is
 the default choice to represent an array or list of values. If the array size is known at compile time, use \c
-std::array instead. As an exception to the above, avoid the use of \c std::vector<bool>.
+std::array instead (or possibly a C-style array for a table of constants, see \ref DevCodingLangPoin). As an exception
+to the above, avoid the use of \c std::vector<bool>.
 
-Use \c std::unordered_set to represent a set of values, and \c std::unordered_map to represent key-value pairs.
+Use \c std::unordered_set to represent a set of values, and \c std::unordered_map to represent key-value pairs. Use the
+ordered versions \c std::set and \c std::map only if the order of the elements matters, for example to obtain a sorted
+list of values, or if the standard library has no hash function for the type of the key, as is the case for
+\c std::pair.
 
 When available, prefer container member functions over general algorithms with the same name (because the member
 functions are much more efficient). Also, call \c empty() instead of checking \c size() against zero.
