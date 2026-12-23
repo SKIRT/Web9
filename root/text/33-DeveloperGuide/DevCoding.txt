@@ -386,7 +386,8 @@ Avoid direct use of the \c new and \c delete operators by employing the appropri
 
 Rather than C-style arrays, prefer \c std::array (if the size is known at compile time) or \c std::vector (if the
 size can vary at run-time). As an exception, a C-style array is allowed for a table of constants declared as
-\c constexpr, because its initializer is easier to read, especially for a table with two or more dimensions.
+\c constexpr, because its initializer is easier to read, especially for a table with two or more dimensions. A
+C-style array is also allowed where it maps to raw binary data, or where a third-party library requires it.
 
 Use \c std::unique_ptr to represent exclusive ownership of an object on the heap, and use \c std::make_unique() to
 construct a new object and return a \c std::unique_ptr to it in one go. When a \c std::unique_ptr goes out of scope, it
