@@ -57,6 +57,11 @@ in a critical section to ensure thread safety.
 
 To improve readability and maintainability, it is important to use a consistent style across the code.
 
+Use US English spelling throughout the code: in the names of classes, functions, and variables, in comments and
+documentation blocks, and in any text presented to the user. For example, write \em center, \em normalize,
+\em ionization, and \em modeled rather than \em centre, \em normalise, \em ionisation, and \em modelled. The only
+exceptions are proper names and literal quotes, such as the title of a publication.
+
 \subsection DevCodingStyleFiles Files and classes
 
 Each C++ class (or namespace) is contained in its own .hpp and .cpp files, both named for the class.
