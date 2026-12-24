@@ -76,6 +76,11 @@ placed inside the implementation of the client class.
 Private variables, functions and classes that are not declared inside a class declaration in the header file,
 are placed inside an anonymous namespace in the .cpp file, rather than declaring them in the global namespace.
 
+Use the \c inline keyword only for a function that is defined in a header file outside of a class definition, because
+such a function may end up in several program units. Don't use it for a function in a .cpp file. The compiler decides by
+itself whether to expand a function call in place, so that the keyword has no purpose there, and it may suppress the
+warning about a function that is no longer used.
+
 \subsection DevCodingStylePrepro Preprocessor directives
 
 Except as indicated below, preprocessor directives are not used other than for providing standard header
