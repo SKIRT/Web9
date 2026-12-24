@@ -401,8 +401,8 @@ C-style array is also allowed where it maps to raw binary data, or where a third
 
 Use \c std::unique_ptr to represent exclusive ownership of an object on the heap, and use \c std::make_unique() to
 construct a new object and return a \c std::unique_ptr to it in one go. When a \c std::unique_ptr goes out of scope, it
-deletes the object being held (if any). Use std::move() to pass ownership around between \c std::make_unique() objects
-(for example in a return statement).
+deletes the object being held (if any). Use \c std::move() to transfer ownership from one \c std::unique_ptr to another;
+this is not needed when returning a local one.
 
 Use a raw pointer (or a reference) to represent a reference to an object on the heap without ownership, in cases where
 the program logic guarantees that the object will be around at least as long as the raw pointer. Use the member
@@ -420,9 +420,21 @@ Do \em not use \c std::auto_ptr -- it is deprecated and broken.
 
 Pass function arguments of primitive types, and of small types that hold only numbers or pointers and are no larger than
 a \c Vec (24 bytes), such as \c Vec, \c Position, or \c Direction, by value. Pass arguments of other types, including
-\c std::string, by constant reference if the function only reads them. Pass such arguments by value if the function
-needs its own copy anyway, for example because it modifies the argument locally or stores it in a data member; in the
-latter case, move the argument into place with \c std::move(). Avoid "output" arguments.
+\c std::string, by constant reference, even if the function stores a copy of the argument in a data member. In this way,
+the declaration of a function does not depend on how its implementation uses the argument. The only exceptions are an
+argument that is modified inside the function, for example to add a filename extension, and a \c std::unique_ptr that
+transfers ownership to the function. Pass these by value. Avoid "output" arguments.
+
+Use \c std::move() with care, because the variable being moved can no longer be used afterwards, other than to assign a
+new value to it. Limit its use to the following situations, and make sure that it is the last use of the variable:
+
+ - in the implementation of a move constructor or a move assignment operator;
+ - to transfer the ownership represented by a \c std::unique_ptr;
+ - to hand over a large local object to a container, a data member, or another variable when the object is complete;
+ - to hand over a large amount of data, such as the columns read from an input file, so that the data is not held in
+   memory twice.
+
+Specifically, don't use \c std::move() just to avoid copying a function argument such as a string.
 
 Never return a reference or a pointer to a local object.
 
