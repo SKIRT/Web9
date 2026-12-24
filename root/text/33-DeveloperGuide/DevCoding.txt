@@ -519,6 +519,9 @@ the intended types. A structured binding always declares new variables; to assig
 such as data members, keep using \c std::tie(), with \c std::ignore for any unwanted elements. Also note that in
 C++17, a lambda expression cannot capture a variable declared through a structured binding.
 
+A structured binding is not needed when only one of the elements is used and its meaning is clear, as in
+<c>names.insert(name).second</c> or <c>it->second</c>.
+
 \subsection DevCodingLangConsDest Constructors, destructors, and assignment operators
 
 In classes that are not intended to be copied or moved (including many classes that manage
