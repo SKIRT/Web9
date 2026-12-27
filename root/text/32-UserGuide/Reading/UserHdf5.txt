@@ -1,0 +1,22 @@
+/**
+
+\page UserHdf5 HDF5 input and output
+
+A SKIRT simulation can involve many input and output files. SKIRT can optionally read all of its input from, and write
+all of its output to, a single file in the [HDF5](https://www.hdfgroup.org) format. HDF5 files are compact, fast to read
+and write, and easily accessible from Python. This is especially useful when processing thousands of simulated galaxies,
+because many computing centers limit the number of files that you can store.
+
+- The \c -i and \c -o command line options accept the path of an HDF5 file, optionally followed by a colon and the name
+  of a group in that file, for example <tt>-o results/galaxies.hdf5:galaxy42</tt>.
+- Each regular input or output file corresponds to a \em bundle with the same name in the HDF5 file. Existing \em ski
+  files don't need to be changed.
+- The PTS commands \c convert_to_hdf5 and \c convert_from_hdf5 convert regular files to bundles and back. The PTS
+  functions for reading and visualizing SKIRT output accept HDF5 files as well.
+
+HDF5 support is optional. To enable it, install the HDF5 library and build SKIRT with the \c BUILD_HDF5 option (see \ref
+InstallSKIRTOptions).
+
+\note This page is under construction.
+
+*/

@@ -1,0 +1,17 @@
+/**
+
+\page NewWavelengthPool Wavelength grid pool
+
+Many simulations need more than one wavelength grid for their output, for example a fine grid for spectra and a coarse
+grid for data cubes. In SKIRT 10, you can define these grids once in the \em wavelength \em grid \em pool, each with its
+own name, and refer to them by name in any number of instruments and probes. One of the grids in the pool can be
+designated as the default, which is used by the instruments and probes without a wavelength grid of their own.
+
+The pool replaces the default wavelength grid of the instrument system. It is available from the Regular user level on.
+At the Basic level, each instrument or probe has its own wavelength grid.
+
+For more information on wavelength grids, see \ref UserWaveGrids and \ref UserWaveConfigure.
+
+\note This page is under construction.
+
+*/

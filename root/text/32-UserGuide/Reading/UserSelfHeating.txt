@@ -1,0 +1,21 @@
+/**
+
+\page UserSelfHeating Dust self-heating
+
+In dense, dusty regions, the dust absorbs part of its own thermal emission, which heats it further. SKIRT calculates
+this \em self-heating by iterating over the dust emission (see \ref UserIterations). In a compact, heavily obscured
+galaxy, the dust may absorb more than 95 percent of its own emission, so that a simple iteration converges very slowly.
+
+SKIRT 10 addresses this problem in three ways:
+
+- <b>Rebalance.</b> After each iteration, SKIRT estimates the converged radiation field in some 100 regions of the
+  model, and adjusts the radiation field accordingly. In tests with three extreme galaxies, the simulations converged
+  after 17 to 26 iterations, while they had not converged after 60 iterations without this technique.
+- <b>Exact absorption.</b> The luminosity absorbed by the dust no longer depends on the wavelength grid for the
+  radiation field, so that energy is conserved.
+- <b>Convergence criteria.</b> SKIRT verifies that the escaping dust luminosity balances the absorbed primary
+  luminosity, so that a slowly converging simulation is no longer mistaken for a converged one.
+
+\note This page is under construction.
+
+*/

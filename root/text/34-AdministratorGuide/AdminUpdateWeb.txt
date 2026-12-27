@@ -41,6 +41,14 @@ the web server, the script copies only the MathJax files that are actually used.
 or a font that is not yet included, add the corresponding file to the list in the script. Without the extension, none of
 the formulas on the page would be shown.
 
+The script also copies the WebMakeUp application, which must have been built in the \c ~/SKIRT/WebMakeUp directory,
+together with the SMILE schema produced by the SKIRT build procedure. The application must be opened through a web
+server, so it does not work when opening the staged files directly in a browser.
+
+The staging area also holds a frozen copy of the SKIRT 9 and PTS 9 reference documentation in the \c skirt9 and \c pts9
+directories. The script does not update these directories. Because the publishing procedure removes all files that are
+not in the staging area from the web server, never delete these directories.
+
 For more information, refer to the documentation and implementation of the \c stageWebSite.sh shell script.
 
 ### Data files

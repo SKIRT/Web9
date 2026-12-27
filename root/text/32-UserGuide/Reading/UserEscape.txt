@@ -1,0 +1,21 @@
+/**
+
+\page UserEscape Escape instruments
+
+Most SKIRT instruments observe the model from a single direction. An EscapeInstrument instead records the radiation that
+escapes from the model in a range of directions, which is useful for:
+
+- calculating a spectrum averaged over all directions, or over a part of the sky;
+- verifying the energy balance of a model;
+- mapping the radiation escaping from an anisotropic model over the sky.
+
+You can record all directions together, or divide the sky in bins of inclination and azimuth, or in equal-area pixels.
+The output consists of a spectrum for each bin, or of data cubes that contain the spectra for all bins.
+
+An escape instrument requires hardly any extra calculation time. The results have little noise for wide bins, while the
+other instruments remain the best choice for observing the model from a particular direction. You can combine both kinds
+of instruments in a single simulation.
+
+\note This page is under construction.
+
+*/

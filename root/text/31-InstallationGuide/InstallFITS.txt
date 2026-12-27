@@ -15,7 +15,7 @@ The Python language ecosystem has extensive support for both data formats. The a
 Python package [astropy](https://www.astropy.org) supports reading FITS data into numpy arrays. Once in memory, these
 data can be further processed at will.
 
-Based on these packages, the \ref HomeFeaturesPTS "Python Toolkit for SKIRT (PTS)" offers functions to read
+Based on these packages, the \ref FeaturesPTS "Python Toolkit for SKIRT (PTS)" offers functions to read
 SKIRT output files with some extra intelligence (e.g., interpreting units), and it offers high-level commands to
 rapidly visualize some specific SKIRT output.
 

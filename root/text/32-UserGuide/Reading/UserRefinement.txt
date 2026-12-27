@@ -1,0 +1,22 @@
+/**
+
+\page UserRefinement Dynamic grid refinement
+
+Some models have a structure that is not known when the spatial grid is constructed. For example, the location of an
+ionization front, or of the boundary of a region where dust is destroyed, only emerges once the radiation field has been
+calculated. With dynamic grid refinement, SKIRT subdivides grid cells during the simulation, wherever the results
+calculated so far show that a cell is too coarse. The simulation then continues on the finer grid, until both the
+results and the grid have stopped changing.
+
+Dynamic refinement is available for tree-based spatial grids, in simulations that iterate over primary and/or secondary
+emission (see \ref UserIterations). It is driven by one or more criteria, which can be based on:
+
+- the value of a medium state variable, or how steeply it changes;
+- how steeply the dust temperature or the radiation field changes;
+- the dust luminosity of each cell.
+
+The maximum number of cells and several other options keep the size of the grid under control.
+
+\note This page is under construction.
+
+*/

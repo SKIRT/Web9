@@ -1,0 +1,19 @@
+/**
+
+\page NewTreeGrids Tree-based spatial grids
+
+The octree and binary tree spatial grids have been redesigned:
+
+- <b>Combined policies.</b> A tree grid can use several policies for subdividing cells at the same time, for example a
+  limit on the mass fraction in the complete model and a limit on the optical depth in a central region.
+- <b>New policies.</b> Cells can also be subdivided according to an imported field, an imported grid, or a list of
+  regions that must be resolved.
+- <b>Performance.</b> Photon packets cross a tree grid 2 to 3 times faster, and the grid takes half the memory or less.
+  As a result, simulations with only extinction by dust run about 2 times faster.
+- <b>Dynamic refinement.</b> Tree-based grids can be refined further during the simulation; see \ref UserRefinement.
+
+For an overview of all spatial grids, see \ref UserSpatialGrids.
+
+\note This page is under construction.
+
+*/

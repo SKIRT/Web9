@@ -1,0 +1,22 @@
+/**
+
+\page NewImport Importing quantities and columns
+
+SKIRT 10 handles all quantities imported for a medium in the same way:
+
+- <b>Uniform import.</b> The material mix determines which quantities are imported, including the temperature and the
+  metallicity. There are no longer separate options for these quantities.
+- <b>Columns recognized by name.</b> If the header of an import file names its columns, SKIRT finds the columns it needs
+  regardless of their order. The log file lists the expected names, and the columns that are ignored.
+- <b>Better averages.</b> Where smoothed particles overlap, most quantities are averaged, weighted by the contribution
+  of each particle to the density.
+- <b>Material mix families.</b> An imported medium has a single property for configuring its material, which accepts
+  either a material mix or a family of material mixes.
+- <b>Named variables.</b> The quantities stored for each cell have a name, which can be used in probes and in criteria
+  for grid refinement (see \ref UserRefinement).
+
+For more information on importing, see \ref UserImportSnap and \ref UserImportColOrder.
+
+\note This page is under construction.
+
+*/

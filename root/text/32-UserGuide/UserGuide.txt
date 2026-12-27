@@ -2,13 +2,29 @@
 
 \page UserGuide User Guide
 
-This guide describes how to use the SKIRT code and the Python Toolkit for SKIRT (PTS). The table below lists the
-various topics. You can review them in the presented order or simply skip to topics of interest. <span
-style="color:darkolivegreen"><em>We highly recommend that you work through the hand-on tutorials (marked with a
-keyboard icon).</em></span> See the \ref UserGuideLegend at the end of the page, below the table.
+This guide describes how to use the SKIRT code and the Python Toolkit for SKIRT (PTS). The topics are organized in the
+chapters listed below. You can review them in the presented order or simply skip to topics of interest. <span
+style="color:darkolivegreen"><em>We highly recommend that you work through the hands-on tutorials (marked with a
+keyboard icon).</em></span> See the \ref UserGuideLegend at the end of the page.
 
-Also see: \ref HomeFeaturesSKIRT; \ref HomeFeaturesPTS; \ref InstallationGuide; \ref RecentChanges
+- \ref UserGuideStart
+- \ref UserGuideRun
+- \ref UserGuideImport
+- \ref UserGuideMaterials
+- \ref UserGuideDust
+- \ref UserGuideGas
+- \ref UserGuideGrids
+- \ref UserGuideWavelengths
+- \ref UserGuideProcess
+- \ref UserGuideResults
+- \ref UserGuidePTS
 
+Also see: \ref Features; \ref InstallationGuide; \ref WebMakeUp "WebMakeUp"; \ref WhatsNew "What's New"
+
+
+\section UserGuideStart Getting started
+
+The basic concepts, and the tutorials to begin with.
 
 | Level | Type | Topic |
 |-------|------|-------|
@@ -16,49 +32,119 @@ Also see: \ref HomeFeaturesSKIRT; \ref HomeFeaturesPTS; \ref InstallationGuide; 
 | \image html UserLevel1.png | \image html UserTutorial.png | \ref TutorialBasicsMono
 | \image html UserLevel1.png | \image html UserTutorial.png | \ref TutorialBasicsPan
 | \image html UserLevel1.png | \image html UserReading.png  | \ref UserDiscretization
+
+\section UserGuideRun Configuring and running SKIRT
+
+How to create a parameter file, start a simulation, and provide its input. To create or edit a parameter
+file in your web browser, see \ref WebMakeUp "WebMakeUp".
+
+| Level | Type | Topic |
+|-------|------|-------|
 | \image html UserLevel1.png | \image html UserReading.png  | \ref UserCmdLine
-| \image html UserLevel2.png | \image html UserReading.png  | \ref UserCommands
-| \image html UserLevel1.png | \image html UserConfig.png   | \ref UserMakeUp
 | \image html UserLevel2.png | \image html UserConfig.png   | \ref UserParamFile
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserUpgradeSki
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserUnits
-| | | |
+| \image html UserLevel2.png | \image html UserReading.png  | \ref UserHdf5
+| \image html UserLevel2.png | \image html UserReading.png  | \ref UserParallel
+
+\section UserGuideImport Importing models
+
+How to import sources and media from hydrodynamical simulations and other models.
+
+| Level | Type | Topic |
+|-------|------|-------|
 | \image html UserLevel1.png | \image html UserTutorial.png | \ref TutorialHydroSPH
-| \image html UserLevel1.png | \image html UserReading.png  | \ref UserVisualize
-| \image html UserLevel1.png | \image html UserTutorial.png | \ref TutorialXRayTorus
 | \image html UserLevel2.png | \image html UserTutorial.png | \ref TutorialHydroAMR
-| \image html UserLevel2.png | \image html UserTutorial.png | \ref TutorialGridsTreeVoro
+| \image html UserLevel2.png | \image html UserReading.png  | \ref UserImportSnap
+| \image html UserLevel3.png | \image html UserReading.png  | \ref UserImportColOrder
+| \image html UserLevel3.png | \image html UserTutorial.png | \ref TutorialCylindrical
+
+\section UserGuideMaterials Material mixes
+
+How the properties of dust, gas, and electrons are described.
+
+| Level | Type | Topic |
+|-------|------|-------|
+| \image html UserLevel2.png | \image html UserReading.png  | \ref UserMaterialMixes
+| \image html UserLevel3.png | \image html UserConfig.png   | \ref UserNormalizing
+
+\section UserGuideDust Dust physics
+
+Custom dust mixtures, polarization, and self-heating.
+
+| Level | Type | Topic |
+|-------|------|-------|
+| \image html UserLevel3.png | \image html UserTutorial.png | \ref TutorialCustomDust
+| \image html UserLevel2.png | \image html UserConfig.png   | \ref UserPolarize
+| \image html UserLevel2.png | \image html UserTutorial.png | \ref TutorialPolarization
+| \image html UserLevel3.png | \image html UserReading.png  | \ref UserSelfHeating
+
+\section UserGuideGas Gas physics
+
+X-ray processes, resonant scattering, and line transfer in gas.
+
+| Level | Type | Topic |
+|-------|------|-------|
+| \image html UserLevel1.png | \image html UserTutorial.png | \ref TutorialXRayTorus
+| \image html UserLevel3.png | \image html UserConfig.png   | \ref UserLymanAlpha
+| \image html UserLevel3.png | \image html UserConfig.png   | \ref UserNonLTELines
+
+\section UserGuideGrids Spatial grids
+
+How to select and configure the grid that discretizes the spatial domain.
+
+| Level | Type | Topic |
+|-------|------|-------|
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserSpatialGrids
+| \image html UserLevel2.png | \image html UserTutorial.png | \ref TutorialGridsTreeVoro
+| \image html UserLevel3.png | \image html UserTutorial.png | \ref TutorialSpherical
+| \image html UserLevel3.png | \image html UserReading.png  | \ref UserRefinement
+
+\section UserGuideWavelengths Wavelength grids
+
+How to select and configure the grids for the radiation field, the emission spectra, and the output.
+
+| Level | Type | Topic |
+|-------|------|-------|
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserWaveTreat
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserWaveGrids
 | \image html UserLevel2.png | \image html UserConfig.png   | \ref UserWaveConfigure
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserBroadbands
-| | | |
-| \image html UserLevel2.png | \image html UserReading.png  | \ref UserMaterialMixes
-| \image html UserLevel2.png | \image html UserReading.png  | \ref UserImportSnap
-| \image html UserLevel3.png | \image html UserReading.png  | \ref UserImportColOrder
-| \image html UserLevel3.png | \image html UserTutorial.png | \ref TutorialCylindrical
+
+\section UserGuideProcess Photon cycle and iterations
+
+How SKIRT propagates photon packets, and calculates results that depend on each other.
+
+| Level | Type | Topic |
+|-------|------|-------|
+| \image html UserLevel3.png | \image html UserConfig.png   | \ref UserPhotonCycle
+| \image html UserLevel3.png | \image html UserReading.png  | \ref UserPathLengthStretching
+| \image html UserLevel3.png | \image html UserReading.png  | \ref UserIterations
+
+\section UserGuideResults Instruments, probes, and results
+
+How to record synthetic observations and information about the model, and how to assess the results.
+
+| Level | Type | Topic |
+|-------|------|-------|
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserProbes
 | \image html UserLevel2.png | \image html UserTutorial.png | \ref TutorialVolumetric
+| \image html UserLevel2.png | \image html UserReading.png  | \ref UserEscape
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserRedshift
-| \image html UserLevel3.png | \image html UserReading.png  | \ref UserIterations
-| \image html UserLevel2.png | \image html UserReading.png  | \ref UserParallel
-| \image html UserLevel2.png | \image html UserReading.png  | \ref UserNotebooks
-| \image html UserLevel3.png | \image html UserTutorial.png | \ref TutorialPython
-| | | |
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserTimeLags
 | \image html UserLevel2.png | \image html UserTutorial.png | \ref TutorialReverberation
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserStatistics
-| \image html UserLevel2.png | \image html UserTutorial.png | \ref TutorialPolarization
-| \image html UserLevel2.png | \image html UserConfig.png   | \ref UserPolarize
-| \image html UserLevel3.png | \image html UserTutorial.png | \ref TutorialSpherical
-| \image html UserLevel3.png | \image html UserConfig.png   | \ref UserPhotonCycle
-| \image html UserLevel3.png | \image html UserReading.png  | \ref UserPathLengthStretching
-| \image html UserLevel3.png | \image html UserConfig.png   | \ref UserLymanAlpha
-| \image html UserLevel3.png | \image html UserConfig.png   | \ref UserNonLTELines
-| \image html UserLevel3.png | \image html UserTutorial.png | \ref TutorialCustomDust
-| \image html UserLevel3.png | \image html UserConfig.png   | \ref UserNormalizing
 
+\section UserGuidePTS Python Toolkit for SKIRT (PTS)
+
+How to visualize and process SKIRT results with Python.
+
+| Level | Type | Topic |
+|-------|------|-------|
+| \image html UserLevel1.png | \image html UserReading.png  | \ref UserVisualize
+| \image html UserLevel2.png | \image html UserReading.png  | \ref UserCommands
+| \image html UserLevel2.png | \image html UserReading.png  | \ref UserNotebooks
+| \image html UserLevel3.png | \image html UserTutorial.png | \ref TutorialPython
 
 \section UserGuideLegend Icon legend
 
@@ -70,6 +156,5 @@ Icon | Description
 \image html UserTutorial.png | Hands-on tutorial
 \image html UserReading.png  | Overview and background
 \image html UserConfig.png   | %Configuration guidance
-
 
 */

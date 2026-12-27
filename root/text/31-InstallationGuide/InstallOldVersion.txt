@@ -1,0 +1,74 @@
+/**
+
+\page InstallOldVersion Installing an older version (all platforms)
+
+This web site describes the most recent version of SKIRT and PTS. While working on a project, however, you may want to
+keep using the version that you started with, and install that same version on another computer. This page describes how
+to accomplish this.
+
+
+\section InstallOldVersionFind Find the version you need
+
+SKIRT writes its version to the first line of the log file of each simulation. Since version 10, this is a version
+number such as <tt>v10.1.0</tt>, possibly followed by the number of later changes and a git commit hash:
+
+\verbatim
+SKIRT v10.1.0 (built on 20/03/2027 at 16:05:11)
+\endverbatim
+
+In SKIRT 9, all versions are called v9.0, so that you need the git commit hash, in this example <tt>e95085f</tt>:
+
+\verbatim
+SKIRT v9.0 (git e95085f built on 30/06/2026 at 14:57:10)
+\endverbatim
+
+You can also obtain the commit hash from the existing installation. This is the only method for PTS, because it does not
+write a log file:
+
+    cd ~/SKIRT/git
+    git log -1
+    cd ~/PTS/pts
+    git log -1
+
+If you no longer have the original installation, the release notes list the changes in each version; see \ref
+RecentChanges and, for SKIRT 9, \ref InstallChangesV9.
+
+
+\section InstallOldVersionSKIRT Install that version of SKIRT
+
+Follow the regular instructions to get the source code (see \ref InstallSKIRTUnixGet). Before building the code,
+activate the version you need by specifying its version number or commit hash:
+
+    cd ~/SKIRT/git
+    git checkout e95085f
+
+Then build the code as usual (see \ref InstallSKIRTUnixBuild). The versions of SKIRT 9 dated before April 24, 2024
+require an extra option if you have CMake version 4 or later:
+
+    ./configSKIRT.sh CMAKE_POLICY_VERSION_MINIMUM=3.5
+
+Finally, download the resource files as usual (see \ref InstallSKIRTUnixResource). The download script automatically
+selects the resource packs that belong to the active version of the code.
+
+
+\section InstallOldVersionPTS Install that version of PTS
+
+Use the same procedure for PTS (see \ref InstallPTSclone). If you don't know which version of PTS you were using, select
+the version that was current at a given date, for example the date of the SKIRT version:
+
+    cd ~/PTS/pts
+    git log -1 --before=2026-06-30
+
+Then activate this version using the commit hash shown by the previous command:
+
+    git checkout d443156
+
+
+\section InstallOldVersionDocs Documentation for SKIRT 9
+
+The reference documentation for the final version of SKIRT 9 and PTS 9 remains available:
+
+- <a href="../skirt9/classes.html">SKIRT 9 reference</a>
+- <a href="../pts9/namespaces.html">PTS 9 reference</a>
+
+*/

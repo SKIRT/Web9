@@ -1,0 +1,49 @@
+/**
+
+\page WebMakeUp WebMakeUp, the online wizard for SKIRT parameter files
+
+\section WebMakeUpIntro Introduction
+
+A SKIRT simulation is configured in a parameter file, called a \em ski file. WebMakeUp guides you through creating or
+editing such a file, one question at a time. It shows only the options that make sense for your model, checks your
+answers, and offers the relevant documentation. There is nothing to install.
+
+<a class="button" href="../webmakeup/">Start WebMakeUp</a>
+
+WebMakeUp runs entirely in your web browser. Your parameter files remain on your computer; they are not sent to a
+server. To perform the simulation that you configured, you still need to install the SKIRT code (see \ref
+InstallationGuide).
+
+
+\section WebMakeUpUsing Using WebMakeUp
+
+- In the opening pane, select the SKIRT version, and choose to create a new parameter file or to open an existing one.
+- Answer each question and press <b>Continue</b>. Press <b>Back</b> to return to an earlier question. You can also use
+  the arrow keys.
+- Right-click anywhere in the wizard for links to the documentation of the current property and its options.
+- In the last pane, press <b>Save...</b> to save the parameter file.
+
+The path below the wizard pane shows where you are in the structure of the parameter file, which helps to find the
+property in a text editor later on.
+
+How a file is saved depends on the browser. Chrome and Edge show the regular save dialog, so that you can replace the
+file that you opened. Safari and Firefox download the file.
+
+
+\section WebMakeUpSchema Using another SKIRT version
+
+The questions and options are defined by a \em schema, a file with the \c .smile filename extension that is generated
+from the SKIRT code. If you use an older version of SKIRT, or if you added your own features to the code, you can
+generate the schema for that version and use it in WebMakeUp:
+
+- Enter the command <tt>skirt -x</tt>. SKIRT writes the file \c skirt.smile to the current directory.
+- In the opening pane of WebMakeUp, select <b>Custom</b>, press <b>Upload schema</b>, and select this file.
+
+
+\section WebMakeUpAlternatives Alternatives
+
+If you prefer to work offline, you can build \ref UserMakeUp "MakeUp", the desktop version of this wizard, or answer the
+same questions in a terminal window (see \ref UserCmdLineInter). You can also edit a parameter file in any text editor
+(see \ref UserParamFile).
+
+*/

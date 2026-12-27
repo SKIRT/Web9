@@ -81,3 +81,19 @@ img     /* so that images shrink */
    max-width: 100%;
    height: auto;
 }
+
+a.button        /* for links that start an action */
+{
+    display: inline-block;
+    margin: 0.3rem 0.5rem 0.3rem 0;
+    padding: 0.5rem 1rem;
+    border-radius: 0.3rem;
+    background-color: #2B6259;
+    color: white;
+    text-decoration: none;
+}
+
+a.button:hover
+{
+    background-color: #3D8075;
+}

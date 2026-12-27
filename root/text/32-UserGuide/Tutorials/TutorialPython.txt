@@ -6,7 +6,7 @@ The functionality of PTS is fully available as a set of regular Python packages 
 Python code. This allows developing custom visualization scripts or even fully automated pipelines without having to
 start from scratch. This tutorial introduces the basic concepts of how to use PTS from Python by studying a simple
 example program. For more information on each of the subjects introduced, refer to the
-<a href="../pts9/namespaces.html">PTS Reference</a> documentation.
+<a href="../pts10/namespaces.html">PTS Reference</a> documentation.
 
 \section TutorialPythonPre Getting ready
 

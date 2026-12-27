@@ -100,11 +100,11 @@ git push
 - Rebuild SKIRT, making sure to include \c doxstyle and \c MakeUp in the build. This step is very important because
 some information on the web site is based on data created by the build procedure (see \ref AdminUpdateWebStruct).
 
-- If the change affected by the pull request is relevant to users, accordingly adjust the list of recent changes which
-is published on the web site. Specifically, open the text file with path
-<tt>~/SKIRT/Web9/git/root/text/31-InstallationGuide/RecentChanges.txt</tt> and add a line describing the change at the
-end of the SKIRT section. The line should include the date and the git commit hash of the merge commit. Finally, commit
-and push the updated \c RecentChanges.txt file to the Web9 repository.
+- If the change affected by the pull request is relevant to users, accordingly adjust the release notes which are
+published on the web site. Specifically, open the text file with path
+<tt>~/SKIRT/Web9/git/root/text/11-WhatsNew/RecentChanges.txt</tt> and add a line describing the change at the end
+of the SKIRT section. The line should include the date and the number of the release. Finally, commit and push the
+updated \c RecentChanges.txt file to the Web9 repository.
 
 - Publish the SKIRT web site as described in \ref AdminUpdateWebPublish. This step can be omitted if the change is
 trivial, or delayed to combine multiple changes in a single publish operation.

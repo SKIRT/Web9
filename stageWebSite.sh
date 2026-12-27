@@ -14,6 +14,7 @@
 #   - use on macOS only
 #   - place the Resources9 and ResourcesC directories next to Web9 in a common parent directory
 #   - place the SKIRT9 and PTS9 repositories next to Web9 in a common parent directory
+#   - place the WebMakeUp repository next to these directories and build it (npm run build)
 #   - git pull the most recent master branch version of both SKIRT9 and PTS9
 #   - build that version of SKIRT9, including MakeUp (to generate the skirt.smile file)
 #   - run this script with the directory in which it resides as the current directory
@@ -25,6 +26,11 @@
 # Links to downloadable/viewable data files are absolute because these files are
 # provided on a seperate server. Assuming the data files are properly published to
 # that server, these links can be tested locally on the staged copy as well.
+#
+# The skirt9 and pts9 directories in the staging area hold a frozen copy of the SKIRT 9 and PTS 9 reference
+# documentation. This script does not generate or update these directories. If they are missing, copy them
+# from the Web9/public directory, because everything that is absent from the staging area is removed from the
+# web site when it is published.
 #
 
 # Generate Doxygen input pages from publications database and from smile schema file
@@ -41,15 +47,21 @@ mkdir -p staging/tagfiles-generated
 /Applications/Doxygen.app/Contents/Resources/doxygen staging/doxygen_root.txt
 
 # Copy the 'mouse over' SKIRT logo
-cp staging/SkirtLogoSmall-home.png ../stage/skirt9/
-cp staging/SkirtLogoSmall-home.png ../stage/pts9/
+cp staging/SkirtLogoSmall-home.png ../stage/skirt10/
+cp staging/SkirtLogoSmall-home.png ../stage/pts10/
 cp staging/SkirtLogoSmall-home.png ../stage/root/
 
 # Copy redirecting index.html files
 cp staging/index_root.html ../stage/index.html
-cp staging/index_skirt.html ../stage/skirt9/index.html
+cp staging/index_skirt.html ../stage/skirt10/index.html
 mkdir -p ../stage/makeup9
 cp staging/index_makeup.html ../stage/makeup9/index.html
+
+# Copy the WebMakeUp application, and have it offer just the schema for the SKIRT version documented on the web site
+rsync -qrt --delete --exclude /schemas ../../WebMakeUp/build/ ../stage/webmakeup
+mkdir -p ../stage/webmakeup/schemas
+cp ../../SKIRT9/release/MakeUp/schemas/skirt.smile ../stage/webmakeup/schemas/skirt10.smile
+echo '[ { "label": "SKIRT 10", "file": "skirt10.smile" } ]' > ../stage/webmakeup/schemas/index.json
 
 # Copy dustpedia files
 rsync -qrt --delete dustpedia ../stage

@@ -1,0 +1,18 @@
+/**
+
+\page NewOther Other improvements
+
+- <b>Faster dust emission.</b> The calculation of the dust emission is 2.5 to 3 times faster.
+- <b>History probe.</b> The HistoryProbe records the convergence of a simulation, iteration by iteration.
+- <b>Checks on input files.</b> SKIRT verifies the order of the values in tabulated input, warns if the header of a file
+  does not list its columns and units, and reports mistakes with clearer messages.
+- <b>Checks on the configuration.</b> SKIRT warns if several output files would have the same name, or if a significant
+  part of the luminosity of an imported source lies outside the spatial grid.
+- <b>Resonant scattering.</b> The options for Lyman-alpha line transfer now also apply to other resonant lines, such as
+  those of hydrogen- and helium-like ions at X-ray wavelengths.
+- <b>Shorter questions.</b> The descriptions shown while configuring a simulation have been shortened and made
+  consistent.
+
+\note This page is under construction.
+
+*/

@@ -1,0 +1,28 @@
+/**
+
+\page Citing Citing SKIRT
+
+If you use SKIRT or PTS for a publication, we kindly ask that you mention the version you used and cite the relevant
+papers.
+
+\section CitingVersion Mention the version
+
+Stating the precise version allows others, and yourself, to reproduce your results. SKIRT writes its version to the
+first line of the log file of each simulation, for example:
+
+\verbatim
+23/03/2027 10:21:35.123   SKIRT v10.1.0 (built on 20/03/2027 at 16:05:11)
+\endverbatim
+
+In this case, write "SKIRT version 10.1.0". A version such as <tt>v10.1.0-5-gabc1234</tt> includes changes that were
+made after the release. In that case, also mention the git commit hash, which is the part after the letter \c g.
+
+\section CitingPapers Cite the papers
+
+- The code itself: <a href="https://ui.adsabs.harvard.edu/abs/2020A&C....3100381C">Camps and Baes (2020)</a>.
+- The features that you use: many of these are described in one of the technical papers listed in \ref
+  PublicationsGallery "Publications". The documentation of a class often mentions the paper as well.
+
+\note This page is under construction. The paper on SKIRT 10 will be added.
+
+*/

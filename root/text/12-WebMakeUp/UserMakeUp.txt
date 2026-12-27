@@ -1,8 +1,11 @@
 /**
 
-\page UserMakeUp MakeUp, the graphical interface for SKIRT parameter files
+\page UserMakeUp MakeUp, the desktop wizard for SKIRT parameter files
 
 \section UserMakeUpIntro Introduction
+
+MakeUp is the desktop version of \ref WebMakeUp "WebMakeUp", which offers the same features in a web browser. Use
+MakeUp if you prefer to work offline.
 
 The MakeUp utility is an optional component of the SKIRT project that requires installation of the Qt libraries.
 Assuming you have built MakeUp (see \ref InstallationGuide), you can create and edit parameter files for SKIRT through

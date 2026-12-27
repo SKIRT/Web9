@@ -5,7 +5,7 @@
 This topic briefly introduces the key components of the SKIRT project, i.e. the SKIRT code, the MakeUp graphical user
 interface, and the Python Toolkit for SKIRT. For further information on how to install these components and for details
 on system requirements and dependencies, see the \ref InstallationGuide. For a summary of features, see \ref
-HomeFeaturesSKIRT and \ref HomeFeaturesPTS.
+Features.
 
 ### SKIRT
 

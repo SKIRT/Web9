@@ -1,0 +1,21 @@
+/**
+
+\page DevMaterialMix Writing a material mix
+
+A \em material \em mix describes the optical and physical properties of a transfer medium, such as a dust mixture or a
+gas. To support a new type of material in SKIRT, you write a class that derives from MaterialMix. This page will
+describe the programming interface for these classes, and what SKIRT requires from them:
+
+- the capabilities of a material mix, and families of material mixes;
+- the quantities that a material mix imports for each spatial cell;
+- the variables that it stores in the medium state, and how to access them;
+- updating the medium state, for all cells together or in several stages;
+- convergence criteria, and the values kept between iterations;
+- support for grid refinement during the simulation.
+
+In the meantime, refer to the documentation of the classes MaterialMix, MaterialMixProvider, MaterialMixFamily,
+StateVariable, and IterationHistory.
+
+\note This page is under construction.
+
+*/

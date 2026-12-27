@@ -18,31 +18,36 @@ DevGitHubFlow.
 
 The developer guide includes the following topics:
 
-###SKIRT
+### The SKIRT code
 
 - \ref DevStructSKIRT
 - \ref DevDependencies
+- \ref DevCoding
+- \ref DevParallel
+- \ref DevSmile
+- \ref DevCfitsio
+- \ref DevVoroPlusPlus
+
+### Adding features to SKIRT
+
 - \ref DevItems
 - \ref DevGeometry
-- \ref DevCoding
-<p>
-- \ref DevParallel
+- \ref DevMaterialMix
+
+### Physics and algorithms
+
 - \ref DevPolarize
 - \ref DevLymanAlpha
 - \ref DevThermalMotion
 - \ref DevPerspective
-- \ref DevSmile
-<p>
-- \ref DevCfitsio
-- \ref DevVoroPlusPlus
 
-###PTS
+### The PTS code
 
 - \ref DevStructPTS
 - \ref DevCodingPTS
 - \ref pts.do.command "Adding a PTS command script"
 
-###Common
+### Contributing your changes
 
 - \ref DevGitHubFlow
 - \ref DevDocs

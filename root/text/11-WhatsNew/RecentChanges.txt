@@ -1,0 +1,22 @@
+/**
+
+\page RecentChanges Release notes
+
+This page lists the changes in each release of SKIRT and PTS. For the meaning of the version numbers, see \ref
+WhatsNewVersions. For the changes before version 10, see \ref InstallChangesV9.
+
+
+\section RecentChangesSKIRT SKIRT releases
+
+Date | Version | Description
+-----|---------|------------
+To be announced | 10.0.0 | First release of SKIRT 10; see \ref WhatsNew
+
+
+\section RecentChangesPTS PTS releases
+
+Date | Version | Description
+-----|---------|------------
+To be announced | 10.0.0 | First release of PTS 10, with support for the new features in SKIRT 10
+
+*/

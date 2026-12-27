@@ -1,0 +1,72 @@
+/**
+
+\page NewUpgrade Upgrading to SKIRT 10
+
+This page describes how to move from SKIRT 9 to SKIRT 10. If you prefer to finish an ongoing project with the version
+that you started with, see \ref InstallOldVersion.
+
+
+\section NewUpgradeInstall Install SKIRT 10 and PTS 10
+
+SKIRT 10 requires a compiler that supports C++17 and CMake version 3.18 or later. For instructions, see the \ref
+InstallationGuide. Always install the matching version of PTS, because it includes the procedure for upgrading \em ski
+files.
+
+
+\section NewUpgradeFiles Upgrade your files
+
+To upgrade the \em ski files in the current directory, enter the following command. For more information, see \ref
+UserUpgradeSki.
+
+    pts upgrade_ski .
+
+Read the messages logged by this command carefully. It reports each change that you have to make by hand, and each
+import file that must be converted, with the \c convert_import_file command that performs the conversion.
+
+
+\section NewUpgradeChanges What has changed
+
+The following changes affect existing \em ski files:
+
+| Change | Upgraded automatically?
+|--------|------------------------
+| The \c FullInstrument is replaced by an SEDInstrument and a FrameInstrument | Yes
+| Tree-based spatial grids are reorganized (see \ref NewTreeGrids) | Yes, except in a few special cases
+| The default instrument wavelength grid moves to the wavelength grid pool (see \ref NewWavelengthPool) | Yes
+| The Lyman-alpha options are renamed, because they now apply to all resonant scattering | Yes
+| The import options for temperature and metallicity are removed (see \ref NewImport) | Yes, except import files
+| The convergence criteria for dust self-heating are replaced (see \ref UserSelfHeating) | Yes, using the default values
+| A CustomStateProbe selects variables by name or by their new index | In most cases
+| Dynamic state recipes limit the fraction, not the number, of cells that did not converge | If the number is zero
+| The \c abundancies property of the XRayAtomicGasMix is now called \c abundances | Yes
+
+Other changes concern your input files and the command line:
+
+- Columns in an import file or another column text file are matched by name if the file header names all of them. Most
+  existing files are read as before.
+- Wavelengths and grain sizes must be listed in increasing or decreasing order. SKIRT now verifies this.
+- An import file for a dust medium with a metallicity or temperature column must be converted, and other import files
+  with such a column in some cases.
+- The \c .scol file format is no longer supported. Use the PTS command \c convert_to_hdf5 to convert these files.
+- The command line option \c -d is removed.
+
+
+\section NewUpgradeResults Differences in the results
+
+In general, an upgraded simulation produces the same results as before. The most important exceptions are:
+
+- Dust emission changes by a few tenths of a percent in most models, and by up to 10 to 15 percent in models that absorb
+  most of their own dust emission (see \ref UserSelfHeating).
+- Quantities imported from smoothed particles, such as velocities and temperatures, are averaged in a more accurate way
+  where the particles overlap (see \ref NewImport).
+
+
+\section NewUpgradeCode Upgrade your own code
+
+If you have added your own classes to SKIRT, you will need to adjust them to the updated programming interfaces. The
+most important changes concern material mixes; see \ref DevMaterialMix. Also see \ref DevCoding for the coding
+guidelines, which now include the use of C++17.
+
+\note This page is under construction. Details on each of the changes will be added.
+
+*/

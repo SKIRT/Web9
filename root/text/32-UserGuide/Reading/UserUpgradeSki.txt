@@ -13,7 +13,8 @@ Sometimes, however, a new feature requires a more significant change. This can i
 around to different places in the \em ski file structure. In this case, running an existing \em ski file may cause the
 new SKIRT version to produce a fatal error while reading the parameter file and constructing the simulation.
 
-The list of \ref RecentChanges highlights the SKIRT updates where such incompatible changes occurred.
+For an overview of the incompatible changes in SKIRT 10, see \ref NewUpgrade. The list of \ref
+InstallChangesV9 highlights the updates of SKIRT 9 where such changes occurred.
 
 \section UserUpgradeSkiDo Upgrading parameter files
 

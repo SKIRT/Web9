@@ -2,9 +2,11 @@
 
 \page InstallationGuide Installation Guide
 
-\section InstallChanges Recent changes
+\section InstallVersion Choosing a version
 
-See \ref RecentChanges for a list of recent updates to SKIRT and PTS.
+The instructions in this guide install the most recent version of SKIRT and PTS. See \ref RecentChanges for the changes
+in each release. If you need another version, for example to continue an ongoing project on a different computer, see
+\ref InstallOldVersion.
 
 
 \section InstallTypes Types of installation
@@ -14,10 +16,12 @@ Microsoft Windows (for more details, see \ref InstallRequirements below). Your a
 intentions and computer system. We can distinguish two main types of environment:
 
 - A laptop or desktop computer running macOS, a Linux distribution such as Ubuntu, or Microsoft Windows. In this
-environment you probably want to install both SKIRT and PTS, and you are likely to select tools that offer a graphical
-user interface. If you'd like to manage SKIRT parameter files with the graphical wizard offered by the MakeUp tool,
-then you need to install the Qt libraries. In that case, you can just as well use Qt Creator to build the SKIRT code.
-Alternatively, you can skip graphical user interfaces entirely and perform all tasks on the command line.
+  environment you probably want to install both SKIRT and PTS, and you are likely to select tools that offer a
+  graphical user interface. To create and edit SKIRT parameter files with a graphical wizard, you can use \ref
+  WebMakeUp "WebMakeUp", which runs in your web browser and doesn't need to be installed. If you prefer the desktop
+  version of this wizard, \ref UserMakeUp "MakeUp", then you need to install the Qt libraries. In that case, you can
+  just as well use Qt Creator to build the SKIRT code. Alternatively, you can skip graphical user interfaces entirely
+  and perform all tasks on the command line.
 
 - A remote server or multi-node cluster, most likely running a Linux distribution or some proprietary Unix flavor. In
 this environment you are likely to perform all tasks on the command line, even if it is often possible to use graphical
@@ -31,18 +35,31 @@ scenario and operating system can hopefully be inferred by picking and choosing 
 
 \section InstallInstructions Installation instructions
 
+### SKIRT
+
 - \ref InstallSKIRTUnix
 - \ref InstallSKIRTWindows
 - \ref InstallSKIRTQt
-- \ref InstallSKIRTDev
 - \ref InstallSKIRTOptions
 - \ref InstallSKIRTMPI
 - \ref DownloadResourcePacks
-- \ref InstallFITS
+
+### PTS
+
 - \ref InstallPythonUbuntu
 - \ref InstallPythonMac
 - \ref InstallPTS
 - \ref InstallPTSWindows
+
+### Optional tools
+
+- \ref InstallFITS
+- \ref InstallSKIRTDev
+
+### Older versions
+
+- \ref InstallOldVersion
+- \ref InstallChangesV9
 
 
 \section InstallRequirements System requirements
@@ -51,7 +68,7 @@ SKIRT and PTS can be installed on any recent 64-bit version of Unix, macOS, and 
 
 \subsection InstallReqSKIRT SKIRT
 
-The SKIRT code is intended to be truly cross-platform. It is written in standard C++14, which is supported by all
+The SKIRT code is intended to be truly cross-platform. It is written in standard C++17, which is supported by all
 recent C++ compilers, and it uses the CMake build system, which is widely available. The source code for SKIRT is
 hosted on GitHub. You can download the code as a ZIP archive, but the recommended method is to use a git client,
 which is widely available. The source code is formatted using clang-format and the documentation on this web site is

@@ -1,0 +1,34 @@
+/**
+
+\page WhatsNew SKIRT 10 at a glance
+
+SKIRT 10 is a major new version of the SKIRT code and of the Python Toolkit for SKIRT (PTS). This page introduces the
+most important changes and points to the details. For the changes in each release, see the \ref RecentChanges.
+
+If you have been using an earlier version, start with \ref NewUpgrade. Most \em ski files are upgraded automatically,
+but some models need extra attention.
+
+
+\section WhatsNewFeatures New features
+
+| Feature | What it offers
+|---------|---------------
+| \ref WebMakeUp | Create and edit \em ski files in a web browser, without installing anything
+| \ref UserHdf5 | Read all input from, and write all output to, a single compact file
+| \ref UserRefinement | Subdivide grid cells during the simulation, where the calculated results ask for it
+| \ref UserSelfHeating | Converged results for models that absorb most of their own dust emission
+| \ref UserEscape | Record the radiation escaping from the model, averaged over all directions or binned over the sky
+| \ref NewImport | A uniform way to import quantities, with columns recognized by name
+| \ref NewTreeGrids | Combine several criteria for subdividing cells, with 2 to 3 times faster photon transport
+| \ref NewWavelengthPool | Define named wavelength grids once and use them for several instruments and probes
+| \ref NewOther | Faster dust emission, better checks on input files, and more
+
+
+\section WhatsNewVersions Version numbers
+
+Each SKIRT and PTS release now has a version number, such as 10.1.0, which you can mention in a publication (see \ref
+Citing). The first number changes when existing \em ski files may need an upgrade, the second when features are
+added, and the third for fixes. Versions of SKIRT and PTS with the same first two numbers belong together. See \ref
+InstallOldVersion for how to install a specific version.
+
+*/

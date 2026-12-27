@@ -4,7 +4,7 @@
 
 The documentation in this area of the SKIRT project web site is organized in four guides:
 
-- \ref InstallationGuide "": how to install SKIRT and PTS on various platforms depending on the intended use case.
+- \ref InstallationGuide "": how to install SKIRT and PTS on various platforms, including older versions.
 
 - \ref UserGuide "": usage information on several levels, including tutorials for beginners and expert insights.
 
@@ -13,6 +13,8 @@ The documentation in this area of the SKIRT project web site is organized in fou
 - \ref AdministratorGuide "": how to manage the SKIRT project (for Core SKIRT team members only).
 
 
-For detailed reference documentation that has been automatically derived from the source code, see \ref Reference.
+To create a parameter file for SKIRT in your web browser, see \ref WebMakeUp "WebMakeUp". For an overview of the latest
+changes, see \ref WhatsNew "What's New". For detailed reference documentation that has been automatically derived from
+the source code, see \ref Reference.
 
 */

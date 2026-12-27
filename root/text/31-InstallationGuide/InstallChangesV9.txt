@@ -1,16 +1,19 @@
 /**
 
-\page RecentChanges Recent changes
+\page InstallChangesV9 Changes in SKIRT 9 and PTS 9
 
-\section RecentChangesIntro Introduction
+\section InstallChangesV9Intro Introduction
 
-The tables below list the most relevant recent updates to SKIRT and PTS since version 9 was publicly released on May
-10, 2019. In case a change comprises multiple commits, the date and commit hash in the table indicate the most recent
+The tables below list the most relevant updates to SKIRT 9 and PTS 9 since version 9 was publicly released on May 10,
+2019. Use these lists to determine whether a particular version of the code includes a given change. To install that
+version, see \ref InstallOldVersion. For the changes since version 10, see \ref RecentChanges.
+
+In case a change comprises multiple commits, the date and commit hash in the table indicate the most recent
 commit that includes all the changes implied by the corresponding description. For details, refer to the commit history
 and pull requests in the respective GitHub repositories.
 
 
-\section RecentChangesSKIRT Recent changes in SKIRT
+\section InstallChangesV9SKIRT Changes in SKIRT 9
 
 Date | Commit | Description
 -----|--------|------------
@@ -151,7 +154,7 @@ Oct  2, 2026 | 4ddfa42 | ToddlersSEDFamily: add SFRNormalizedVariableDust mode w
 \*\* This update requires a ski file upgrade
 
 
-\section RecentChangesPTS Recent changes in PTS
+\section InstallChangesV9PTS Changes in PTS 9
 
 Date | Commit | Description
 -----|--------|------------
