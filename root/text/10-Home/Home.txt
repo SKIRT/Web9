@@ -5,12 +5,12 @@
 \section HomeWelcome Welcome!
 
 <div class="intro">
-SKIRT predicts what astrophysical systems look like. The code follows radiation through the dust, gas, and electrons in
-a galaxy, an active galactic nucleus, or a star-forming region, and produces the spectra, images, and data cubes that a
-telescope would record.
+SKIRT is a Monte Carlo radiative transfer code that predicts what astrophysical systems look like. It follows radiation
+through the dust, gas, and electrons in systems such as galaxies, active galactic nuclei, and star-forming regions, and
+produces the spectra, images, and data cubes that a telescope would record.
 </div>
 
-<a class="button" href="../webmakeup/">Start WebMakeUp</a>
+<a class="button secondary" href="../webmakeup/">Start WebMakeUp</a>
 <a class="button secondary" href="_installation_guide.html">Install SKIRT</a>
 <a class="button secondary" href="_tutorial_basics_mono.html">Follow the first tutorial</a>
 
@@ -30,8 +30,7 @@ telescope would record.
 
 </div>
 
-Discover the other new features in \ref WhatsNew "What's New", or see \ref NewUpgrade if you already use an earlier
-version.
+Discover the other new features in \ref WhatsNew "What's New", or see \ref NewUpgrade if you currently use SKIRT 9.
 
 
 \section HomeCapabilities What SKIRT offers
