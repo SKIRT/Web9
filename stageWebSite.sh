@@ -27,10 +27,9 @@
 # provided on a seperate server. Assuming the data files are properly published to
 # that server, these links can be tested locally on the staged copy as well.
 #
-# The skirt9 and pts9 directories in the staging area hold a frozen copy of the SKIRT 9 and PTS 9 reference
-# documentation. This script does not generate or update these directories. If they are missing, copy them
-# from the Web9/public directory, because everything that is absent from the staging area is removed from the
-# web site when it is published.
+# The script always builds the complete web site, so that the contents of the staging area can be removed at any
+# time. The reference documentation for SKIRT 9 and PTS 9 is not generated from source code but unpacked from
+# the frozen copies in the staging/frozen directory.
 #
 
 # Generate Doxygen input pages from publications database and from smile schema file
@@ -39,8 +38,21 @@ python/makePublicationPages.py root/text/21-Publications ../../ResourcesC/Public
 python/makeSkiFileHelpPages.py ../../SKIRT9/release/MakeUp/schemas root/text-generated
 python/makeDownloadPage.py ../../Resources9/Publish root/text-generated
 
-# Generate html documentation in the staging area next to our git folder
+# Unpack the frozen copy of the SKIRT 9 and PTS 9 reference documentation if it is not yet present or out of date
 mkdir -p ../stage
+for NAME in skirt9 pts9; do
+    if [ ! -d ../stage/$NAME ] || [ staging/frozen/$NAME.zip -nt ../stage/$NAME ]; then
+        rm -rf ../stage/$NAME
+        if ! unzip -q staging/frozen/$NAME.zip -d ../stage; then
+            echo "Failed to unpack the frozen documentation in staging/frozen/$NAME.zip"
+            rm -rf ../stage/$NAME
+            exit 1
+        fi
+        touch ../stage/$NAME   # unzip restores the original time stamp, which is older than the zip file
+    fi
+done
+
+# Generate html documentation in the staging area next to our git folder
 mkdir -p staging/tagfiles-generated
 /Applications/Doxygen.app/Contents/Resources/doxygen staging/doxygen_skirt.txt
 /Applications/Doxygen.app/Contents/Resources/doxygen staging/doxygen_pts.txt

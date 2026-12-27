@@ -45,9 +45,12 @@ The script also copies the WebMakeUp application, which must have been built in 
 together with the SMILE schema produced by the SKIRT build procedure. The application must be opened through a web
 server, so it does not work when opening the staged files directly in a browser.
 
-The staging area also holds a frozen copy of the SKIRT 9 and PTS 9 reference documentation in the \c skirt9 and \c pts9
-directories. The script does not update these directories. Because the publishing procedure removes all files that are
-not in the staging area from the web server, never delete these directories.
+The reference documentation for SKIRT 9 and PTS 9 is no longer generated from the source code. Instead, the script
+unpacks a frozen copy from the \c skirt9.zip and \c pts9.zip files in the \c ~/SKIRT/Web9/git/staging/frozen directory,
+if the staging area does not yet contain the current copy. These files were created on 27 December 2026 from the last
+version of the SKIRT 9 and PTS 9 source code (SKIRT commit \c 8ec0530 and PTS commit \c e3b494c).
+
+The script always builds the complete web site. The contents of the staging area can thus be removed at any time.
 
 For more information, refer to the documentation and implementation of the \c stageWebSite.sh shell script.
 
