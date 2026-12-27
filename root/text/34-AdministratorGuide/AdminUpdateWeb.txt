@@ -50,6 +50,13 @@ unpacks a frozen copy from the \c skirt9.zip and \c pts9.zip files in the \c ~/S
 if the staging area does not yet contain the current copy. These files were created on 27 December 2026 from the last
 version of the SKIRT 9 and PTS 9 source code (SKIRT commit \c 8ec0530 and PTS commit \c e3b494c).
 
+The look of the generated pages is defined by a few files in the \c ~/SKIRT/Web9/git/staging directory: the title bar
+and the footer (\c header.html and \c footer.html), the style sheet (\c skirt.css), and the logo, which has a
+transparent background so that it can be used in both light and dark mode. The style sheet mostly overrides the
+variables defined by Doxygen, and it is documented in the file itself. After upgrading to a new version of Doxygen,
+verify that these files still work as intended. The frozen pages for SKIRT 9 and PTS 9 include their own copy of the
+previous design.
+
 The script always builds the complete web site. The contents of the staging area can thus be removed at any time.
 
 For more information, refer to the documentation and implementation of the \c stageWebSite.sh shell script.

@@ -58,11 +58,6 @@ mkdir -p staging/tagfiles-generated
 /Applications/Doxygen.app/Contents/Resources/doxygen staging/doxygen_pts.txt
 /Applications/Doxygen.app/Contents/Resources/doxygen staging/doxygen_root.txt
 
-# Copy the 'mouse over' SKIRT logo
-cp staging/SkirtLogoSmall-home.png ../stage/skirt10/
-cp staging/SkirtLogoSmall-home.png ../stage/pts10/
-cp staging/SkirtLogoSmall-home.png ../stage/root/
-
 # Copy redirecting index.html files
 cp staging/index_root.html ../stage/index.html
 cp staging/index_skirt.html ../stage/skirt10/index.html

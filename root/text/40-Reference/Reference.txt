@@ -39,4 +39,10 @@ function defined in the PTS Python code. There is a single entry point into the 
 - <a href="../pts10/namespaces.html">PTS Reference</a>: a hierarchical list of packages, classes, and functions.
   Click on a triangle to open or close a node in the hierarchy.
 
+
+<H2>Older Versions</H2>
+
+Using an older version? See the <a href="../skirt9/classes.html">SKIRT 9 reference</a> and the
+<a href="../pts9/namespaces.html">PTS 9 reference</a>.
+
 */

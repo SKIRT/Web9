@@ -4,16 +4,20 @@
 
 \section HomeWelcome Welcome!
 
+<div class="intro">
 SKIRT predicts what astrophysical systems look like. The code follows radiation through the dust, gas, and electrons in
 a galaxy, an active galactic nucleus, or a star-forming region, and produces the spectra, images, and data cubes that a
 telescope would record.
+</div>
 
 <a class="button" href="../webmakeup/">Start WebMakeUp</a>
-<a class="button" href="_installation_guide.html">Install SKIRT</a>
-<a class="button" href="_tutorial_basics_mono.html">Follow the first tutorial</a>
+<a class="button secondary" href="_installation_guide.html">Install SKIRT</a>
+<a class="button secondary" href="_tutorial_basics_mono.html">Follow the first tutorial</a>
 
 
 \section HomeNew SKIRT 10 is here
+
+<div class="cards">
 
 - <b>Configure your simulations in a web browser</b>, without installing anything, with \ref WebMakeUp "WebMakeUp".
 - <b>Grids that adapt while the simulation runs</b>: refine cells where the calculated radiation field or medium state
@@ -24,11 +28,15 @@ telescope would record.
   times faster.
 - <b>All input and output in a single file</b>, with the optional support for HDF5 (\ref UserHdf5).
 
+</div>
+
 Discover the other new features in \ref WhatsNew "What's New", or see \ref NewUpgrade if you already use an earlier
 version.
 
 
 \section HomeCapabilities What SKIRT offers
+
+<div class="cards">
 
 - <b>Any model</b>: combine built-in geometries, or import snapshots from hydrodynamical simulations.
 - <b>A wide range of physics</b>, from X-rays to radio waves: scattering, absorption, and emission by dust, gas, and
@@ -36,6 +44,8 @@ version.
 - <b>Realistic observations</b>: spectra, images, data cubes, and light curves for any viewing angle and redshift.
 - <b>Performance</b>: parallelized with threads and processes, from your laptop to a multi-node cluster.
 - <b>A Python toolkit</b>, PTS, to prepare input, run simulations, and visualize the results.
+
+</div>
 
 See \ref Features for a complete overview.
 
