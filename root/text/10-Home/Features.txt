@@ -11,31 +11,48 @@ new in SKIRT 10, see \ref WhatsNew "What's New".
 Model:
 - Configure any one-, two- or three-dimensional geometry without limitation.
 - Employ the extensive built-in library to describe the spatial distribution of primary sources and transfer media.
-- Import components from hydrodynamic simulation snapshots using SPH, AMR, or Voronoi paradigms.
+- Import components from hydrodynamic simulation snapshots using SPH, AMR, or Voronoi paradigms, or from lists of
+  Cartesian, cylindrical, or spherical cells.
+- Derive the spatial distribution of a component from an observed image.
 - Combine multiple sources and multiple media components, each with their own spatial distributions and properties.
 - Combine different media types, including dust, electrons and gas (see below for supported physics).
-- Rely on built-in turn-key dust mixtures or configure your own, including optical properties and size distributions.
-- Include instruments for recording "observed" spectra, images, and spectroscopic data cubes.
+- Assign spectra from built-in template libraries for stars, stellar populations, and star-forming regions, or provide
+  your own.
+- Rely on built-in turn-key dust mixtures or configure your own, including optical properties and size distributions
+  that can vary across the model.
+
+Output:
+- Include instruments for recording "observed" spectra, images, and spectroscopic data cubes, for any viewing angle and
+  redshift.
+- Record light curves and spectral-time maps, which show the delayed response of the model to a pulse emitted by the
+  sources.
+- Record fluxes and images directly in the broadbands of many observatories, or in your own bands.
+- Observe from a position inside the model with an all-sky instrument, or create the frames for a movie with a
+  perspective instrument.
+- Separate the observed radiation into direct, scattered, and re-emitted components, and record its polarization state.
 - Record the radiation escaping from the model in all directions, or in bins that cover the sky.
-- Include probes for recording data internal to the model, such as cuts through the radiation field.
+- Include probes for recording data internal to the model, such as cuts through or projections of the density, the
+  temperature, or the radiation field.
 
 Physics:
 - Sources emitting continuum and/or line spectra, possibly anisotropic and/or polarized.
 - Wavelengths including X-ray, UV to submm, and radio.
 - Multiple anisotropic scattering, absorption and (re-)emission by the transfer medium.
 - Doppler shifts caused by moving sources and/or media (kinematics) and/or by placing the model at a given redshift.
-- Polarization caused by scattering on spherical dust grains or by emission from aligned spheroidal dust grains.
+- Polarization caused by scattering on spherical dust grains, electrons, or neutral hydrogen, or by emission from
+  spheroidal dust grains aligned with a magnetic field.
 - Stochastic heating of and emission by small dust grains in non-equilibrium conditions.
+- Heating of dust by the cosmic microwave background, for models at high redshift.
 - Compton and Thomson scattering by electrons.
-- Photo-absorption, fluorescence and bound-electron scattering by cold gas media, and resonant scattering by
-  hydrogen- and helium-like ions, at X-ray wavelengths.
-- Line and continuum emission by diffuse ionized gas.
-- Absorption and emission at rotational or electronic transitions for selected species, including OH, HCO+, CO, C and
-  C+.
+- Photo-absorption, fluorescence, and electron scattering by neutral and ionized gas at X-ray wavelengths, including
+  resonant scattering by hydrogen- and helium-like ions.
+- Photoionization of diffuse gas, and the resulting line and continuum emission.
+- Line absorption and emission in non-LTE conditions for selected species, including the molecules H<sub>2</sub>, CO,
+  HCN, HCO<sup>+</sup>, and OH, and atoms and ions of C, N, O, Ne, Na, Mg, Si, S, Ar, and Fe.
 - Absorption and emission at 21 cm spin-flip transition in neutral atomic hydrogen.
 - Resonant scattering by neutral hydrogen near the Lyman-alpha line.
 - Self-consistent calculation of medium state, secondary emission, and radiation field through iteration
-  (e.g., dust destruction, dust self-heating, level populations of selected gas species).
+  (e.g., dust destruction, dust self-heating, photoionization, level populations of selected gas species).
 
 Numerics:
 - Monte Carlo method for tracing photon packets through the spatial domain.
@@ -43,7 +60,8 @@ Numerics:
 - Photon packet wavelengths sampled from the source spectrum without intermediate interpolation.
 - Separate, configurable wavelength grids for storing the radiation field, for discretizing emission spectra, and for
   recording output spectra or data cubes.
-- Wide range of modern spatial grids, both regular and adaptive, including grids optimized for 1D or 2D models.
+- Wide range of modern spatial grids, including regular, tree-based, Voronoi, and tetrahedral grids, and grids
+  optimized for 1D or 2D models.
 - Optional refinement of the spatial grid during the simulation, driven by the calculated results.
 - Optional output of statistics that help estimate error bars on results.
 
@@ -70,10 +88,15 @@ Code design:
 
 Working with SKIRT:
 - Interact with SKIRT configuration files.
+- Upgrade configuration files and import files created for an earlier version of SKIRT.
 - Allow automated SKIRT execution (on the local host computer).
 - Load SKIRT output files with support for units.
+- Convert SKIRT input and output files to and from the HDF5 format.
 - Convolve SEDs or IFUs with the same broadband filters as those supported by SKIRT.
-- Visualize SKIRT output, including image frames, SEDs, density cuts, temperature cuts, polarization maps, and more.
+- Visualize SKIRT output, including image frames, SEDs, density cuts, temperature cuts, polarization maps, spatial
+  grids, and more.
+- Create color images, and movies that run through all wavelengths.
+- Convert all-sky output to a projected image or to a Planck compatible file.
 
 Supporting the SKIRT development process:
 - Run functional test cases and prepare test reports.
