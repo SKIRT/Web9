@@ -35,8 +35,11 @@ This includes the community section and the various guides (installation, user, 
 
 - The Python \c .py source code in the PTS9 repository, leading to the PTS reference documentation.
 
-Finally, the script downloads and installs the MathJax repository, if not already present in the staging area.
-This javascript code is used for displaying formulas on the web site.
+Finally, the script downloads the MathJax files, if the version specified in the script is not already present in the
+staging area. This javascript code is used for displaying formulas on the web site. Because of the size restrictions on
+the web server, the script copies only the MathJax files that are actually used. If a formula needs a MathJax extension
+or a font that is not yet included, add the corresponding file to the list in the script. Without the extension, none of
+the formulas on the page would be shown.
 
 For more information, refer to the documentation and implementation of the \c stageWebSite.sh shell script.
 

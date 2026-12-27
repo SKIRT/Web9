@@ -54,18 +54,29 @@ cp staging/index_makeup.html ../stage/makeup9/index.html
 # Copy dustpedia files
 rsync -qrt --delete dustpedia ../stage
 
-# Obtain the MathJax repository if it is not yet present
-if [ ! -d ../stage/mathjax ]; then
+# Obtain the MathJax files if the required version is not yet present (3.2.2, June 2022, is the last version 3 release)
+MATHJAX_VERSION=3.2.2
+if ! grep -qs "VERSION=\"$MATHJAX_VERSION\"" ../stage/mathjax/es5/tex-chtml.js; then
 
-    # Clone the repository and checkout version 3.0.5 (April 2020)
-    git clone https://github.com/mathjax/MathJax.git ../stage/mathjaxtmp
-    git -C ../stage/mathjaxtmp checkout 3.0.5
+    # Clone the required version of the repository
+    rm -rf ../stage/mathjaxtmp
+    if ! git clone --depth 1 --branch $MATHJAX_VERSION https://github.com/mathjax/MathJax.git ../stage/mathjaxtmp; then
+        echo "Failed to obtain MathJax version $MATHJAX_VERSION"
+        exit 1
+    fi
 
-    # Move the required files
-    mkdir -p ../stage/mathjax
-    mv ../stage/mathjaxtmp/es5/tex-chtml.js ../stage/mathjax/MathJax.js
-    mv ../stage/mathjaxtmp/es5/input ../stage/mathjax/
-    mv ../stage/mathjaxtmp/es5/output ../stage/mathjax/
+    # Copy just the files used by our pages, replacing any other version. A formula that uses a command provided by
+    # another MathJax extension, or another font, needs an extra file. If an extension is missing, none of the formulas
+    # on the page are shown. After changing the list of files, remove the ../stage/mathjax directory.
+    rm -rf ../stage/mathjax
+    mkdir -p ../stage/mathjax/es5/input/tex/extensions ../stage/mathjax/es5/output/chtml/fonts/woff-v2
+    cp ../stage/mathjaxtmp/es5/tex-chtml.js ../stage/mathjax/es5/
+    cp ../stage/mathjaxtmp/es5/input/tex/extensions/boldsymbol.js ../stage/mathjax/es5/input/tex/extensions/
+    for FONT in Main-Regular Main-Bold Math-Italic Math-BoldItalic AMS-Regular Calligraphic-Regular \
+                Size1-Regular Size2-Regular Size3-Regular Size4-Regular Vector-Regular Zero; do
+        cp ../stage/mathjaxtmp/es5/output/chtml/fonts/woff-v2/MathJax_$FONT.woff \
+           ../stage/mathjax/es5/output/chtml/fonts/woff-v2/
+    done
 
     # Remove the repository
     rm -rf ../stage/mathjaxtmp
