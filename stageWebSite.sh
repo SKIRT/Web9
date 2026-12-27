@@ -66,8 +66,10 @@ cp staging/SkirtLogoSmall-home.png ../stage/root/
 # Copy redirecting index.html files
 cp staging/index_root.html ../stage/index.html
 cp staging/index_skirt.html ../stage/skirt10/index.html
-mkdir -p ../stage/makeup9
-cp staging/index_makeup.html ../stage/makeup9/index.html
+for NAME in makeup9 makeup10; do   # the addresses used by the help menu in the desktop versions of MakeUp
+    mkdir -p ../stage/$NAME
+    cp staging/index_makeup.html ../stage/$NAME/index.html
+done
 
 # Copy the WebMakeUp application, and have it offer just the schema for the SKIRT version documented on the web site
 rsync -qrt --delete --exclude /schemas ../../WebMakeUp/build/ ../stage/webmakeup
