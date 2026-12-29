@@ -99,6 +99,8 @@ The classes indicated in the diagram with a blue border (solid or dashed) implem
 grid types require the user to define the position of the cell borders in each coordinate dimension through Mesh
 subclass instances, as described in the next section.
 
+For a comparison of the accuracy, run time, and memory use of the various grids, see \ref UserGridStudy.
+
 
 \section SpatialGridsMeshes Meshes
 

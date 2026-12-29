@@ -96,6 +96,7 @@ How to select and configure the grid that discretizes the spatial domain.
 | Level | Type | Topic |
 |-------|------|-------|
 | \image html UserLevel2.png | \image html UserReading.png  | \ref UserSpatialGrids
+| \image html UserLevel2.png | \image html UserReading.png  | \ref UserGridStudy
 | \image html UserLevel2.png | \image html UserTutorial.png | \ref TutorialGridsTreeVoro
 | \image html UserLevel3.png | \image html UserTutorial.png | \ref TutorialSpherical
 | \image html UserLevel3.png | \image html UserReading.png  | \ref UserRefinement

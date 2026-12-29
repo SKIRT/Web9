@@ -119,6 +119,7 @@ is an essential but often nontrivial task.
 
 For more information, see:
 - \ref UserSpatialGrids
+- \ref UserGridStudy
 - \ref TutorialGridsTreeVoro
 - \ref UserImportSnap
 

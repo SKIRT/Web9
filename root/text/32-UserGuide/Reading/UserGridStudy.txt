@@ -1,0 +1,208 @@
+/**
+
+\page UserGridStudy Comparing the spatial grids
+
+\section UserGridStudyIntro Introduction
+
+SKIRT offers a range of spatial grids, as described in \ref UserSpatialGrids. For a model with spherical or axial
+symmetry, the choice is easy: the 1D and 2D grids need far fewer cells than any other grid. For a model without
+symmetry, the choice is less obvious. This topic uses a simple model with a known solution to investigate the
+following questions:
+
+ - How accurate are the results for each type of grid, with a given number of cells?
+ - What is the cost in run time and memory?
+ - How many cells and how many photon packets are needed?
+
+If you're only interested in the final recommendations, skip to \ref UserGridStudySummary at the end. For a general
+discussion on how to verify the accuracy of a simulation, see \ref UserDiscretization.
+
+
+\section UserGridStudyModel The test model
+
+|                                  |
+|----------------------------------|
+| ![ ](UserGridStudy-Grids.png)    |
+
+The model is a smooth dust cloud without any symmetry, with a size of 1.6 pc. It consists of a large, flattened cloud
+and six smaller clumps with various sizes, all with a Gaussian density distribution. The upper left panel in the
+figure above shows the density in the xy-plane, on a logarithmic scale. The two stars are close to but not exactly in
+this plane. The other panels show how the density is represented by each of the grids, with about 33,000 cells. The
+optical depth is about 0.4 to 0.8 on average from the position of a star outwards, and up to 6 through the densest
+regions.
+
+The optical depth of the model along any line of sight can be calculated exactly, because the density is a sum of
+Gaussian functions. The scattered light has been calculated with a separate program that does not use a spatial grid.
+
+The study includes all grids that can be used for a model without symmetry, with 4,000 to 2 million cells, and even 17
+million cells for some of the tests. They are configured as follows:
+
+ - Cartesian: cells with the same size;
+ - octree and binary tree: subdivided with a DensityTreePolicy, so that each cell contains at most a given fraction of
+   the dust mass;
+ - cylindrical and spherical: the 3D versions, with cells that become smaller towards the center;
+ - tetrahedral and Voronoi: random positions that follow the dust density (the \em DustDensity policy).
+
+The adaptive mesh is not included, because it is meant for imported snapshots.
+
+
+\section UserGridStudyDepth Accuracy of the optical depth
+
+|                                  |
+|----------------------------------|
+| ![ ](UserGridStudy-Depth.png)    |
+
+The most direct test of a grid is the optical depth along a line of sight, because it does not depend on random photon
+packets. The figure above shows the typical error on the optical depth for the lines of sight in a set of images with
+200 x 200 pixels. For small values, this is also the relative error on the direct light of a star. The left panel is
+for three images in arbitrary directions. The right panel is for the images along the x, y, and z axes.
+
+For the oblique lines of sight, the tree grids are the most accurate, followed by the Voronoi grid. These grids put
+most of the cells where the dust is. The other grids need more cells for the same accuracy: up to 50 times more for
+the Cartesian grid. With 8 times more cells, i.e. when the cells are two times smaller in each direction, the error
+decreases by a factor of about 3 to 4.
+
+The lines of sight along the coordinate axes tell a different story. For the tree grids with 260,000 cells, the error
+is about 10 times larger than for the oblique lines of sight. For all regular and tree grids, except the spherical
+grid, it decreases by only a factor of 2 for 8 times more cells. The reason is that a line of sight parallel to the
+cell walls crosses a whole row of cells at the same distance from their centers. The density is then too high or too
+low in each of these cells, so that the errors add up. For an oblique line of sight, the errors largely cancel out.
+The cells of the tetrahedral and Voronoi grids have no preferred direction, so that they do not have this problem.
+
+As a consequence, avoid placing an instrument exactly along one of the coordinate axes when using a Cartesian or tree
+grid, unless there is a good reason to do so. A small tilt is sufficient for the tree grids: with 260,000 cells in an
+octree, the error is 4 times smaller for an angle of 5 degrees with the axis, and 7 times smaller for 10 degrees. The
+error for the Cartesian grid decreases more slowly. This matters most for the light of a single star behind a dense
+clump. The effect is much smaller for light that comes from many positions, such as scattered light.
+
+
+\section UserGridStudyScattered Accuracy of the scattered light
+
+The total amount of scattered light in a given direction is the sum over many paths, so that it is less sensitive to
+the grid. The typical error, averaged over both stars and 12 directions, is as follows:
+
+| Grid         | 4,000 cells | 33,000 cells | 260,000 cells |
+|--------------|-------------|--------------|---------------|
+| Cartesian    | 4.5%        | 0.9%         | 0.2%          |
+| Octree       | 0.8%        | 0.3%         | 0.1%          |
+| Binary tree  | 1.8%        | 0.5%         | 0.2%          |
+| Cylindrical  | 1.9%        | 0.4%         | 0.2%          |
+| Spherical    | 1.9%        | 0.5%         | 0.2%          |
+| Tetrahedral  | 1.5%        | 0.9%         | 0.1%          |
+| Voronoi     | 0.9%        | 0.2%         | 0.1%          |
+
+With 260,000 cells, the error is about equal to the noise in these simulations (0.1%). In other words, all grids
+converge to the correct solution, and a fairly small number of cells is sufficient if you only need the total flux.
+
+
+\section UserGridStudyCost Run time and memory
+
+|                                  |
+|----------------------------------|
+| ![ ](UserGridStudy-Cost.png)     |
+
+The figure above shows the time needed to launch and trace one million photon packets, and the total memory used by
+SKIRT. The times have been measured on a laptop computer with 20 parallel threads, for a simulation with 12
+instruments. Absolute values will be different for other computers and simulations, but the relative performance of
+the grids is probably similar.
+
+The Cartesian grid is the fastest, because it is trivial to find the next cell along a path. The octree follows
+closely, at least up to a few 100,000 cells. The tetrahedral grid is about 2 to 5 times slower than the octree, and
+the Voronoi grid is about 6 to 12 times slower, because each cell has about 15 neighbors. These two grids also use the
+most memory. The run time increases much more slowly than the number of cells: for 8 times more cells, it increases by
+a factor of 1.5 to 4.
+
+The right panel combines both aspects. For a given run time, the tree grids are clearly the most accurate for this
+model. The Cartesian grid does not make up for its lower accuracy, even if it is faster. The Voronoi grid is accurate
+for a given number of cells, but not for a given run time. The figure is for oblique lines of sight. Along the
+coordinate axes, the spherical, tetrahedral, octree, and Voronoi grids need a similar run time for the same accuracy.
+
+The table below lists the most important results for about 260,000 cells. The figure of merit is defined in \ref
+UserStatistics. It is given relative to the octree, and a higher value is better.
+
+<table>
+<tr><th rowspan="2">Grid</th><th colspan="2">Error on the optical depth</th>
+    <th rowspan="2">Run time for<br>10<sup>6</sup> photon packets</th><th rowspan="2">Memory</th>
+    <th colspan="2">Figure of merit</th></tr>
+<tr><th>oblique</th><th>along the axes</th><th>observed flux</th><th>radiation field</th></tr>
+<tr><td>Cartesian</td><td>0.019</td><td>0.049</td><td>5 s</td><td>31 MB</td><td>1.7</td><td>8</td></tr>
+<tr><td>Octree</td><td>0.0017</td><td>0.015</td><td>8 s</td><td>72 MB</td><td>1</td><td>1</td></tr>
+<tr><td>Binary tree</td><td>0.0014</td><td>0.016</td><td>11 s</td><td>103 MB</td><td>0.7</td><td>1.0</td></tr>
+<tr><td>Cylindrical</td><td>0.010</td><td>0.027</td><td>11 s</td><td>32 MB</td><td>0.8</td><td>2.6</td></tr>
+<tr><td>Spherical</td><td>0.008</td><td>0.013</td><td>12 s</td><td>33 MB</td><td>0.7</td><td>2.0</td></tr>
+<tr><td>Tetrahedral</td><td>0.005</td><td>0.006</td><td>37 s</td><td>152 MB</td><td>0.2</td><td>0.4</td></tr>
+<tr><td>Voronoi</td><td>0.003</td><td>0.003</td><td>93 s</td><td>248 MB</td><td>0.09</td><td>0.15</td></tr>
+</table>
+
+The noise on the observed flux depends on the number of photon packets, but not on the grid. The figure of merit for
+the flux is thus simply inversely proportional to the run time. This is different for the noise on the radiation field
+in the individual cells, which is listed in the last column (for a simulation without instruments). The regular grids
+seem to do better here, but this is only because their cells are larger in the dense regions, and thus receive more
+photon packets. The next section shows that this does not lead to a better result.
+
+Remember that the figure of merit only reflects the noise. It does not say anything about the error caused by the size
+of the cells.
+
+
+\section UserGridStudyTemperature Dust temperature and number of photon packets
+
+|                                       |
+|---------------------------------------|
+| ![ ](UserGridStudy-Temperature.png)   |
+
+The final test includes the emission by the dust. The figure above shows the typical error on the dust temperature,
+for 3000 positions that follow the dust density. In this case there is no exact solution. The reference is the average
+of five simulations with different grids, each with 4 to 8 million cells and \f$10^8\f$ photon packets. The
+differences between these simulations indicate that the reference is accurate to about 0.3%.
+
+The left panel shows the result for an octree with different numbers of photon packets. With few cells, the error is
+caused by the size of the cells, and it does not help to launch more photon packets. With many cells, the opposite is
+true: each cell receives only few photon packets, so that the noise dominates. <em>For a fixed number of photon
+packets, the result thus becomes worse when the number of cells is increased too much.</em> The best number of cells
+for this model is about 35,000 for \f$10^6\f$ photon packets, and 300,000 for \f$10^7\f$ photon packets, which means a
+few tens of photon packets per cell.
+
+The number of photon packets that cross a cell is proportional to the surface area of the cell. To keep the same noise
+level with 8 times more cells, one therefore needs 4 times more photon packets. Together with the longer path
+calculation, the simulation then takes about 10 times longer.
+
+The right panel compares the grids for \f$10^7\f$ photon packets. With about 35,000 cells, the error is 1.3 to 1.4%
+for the tree and Voronoi grids, about 2% for the tetrahedral, cylindrical, and spherical grids, and 3.8% for the
+Cartesian grid. With 2 million cells, the noise dominates for all grids, and the choice of the grid no longer matters
+much. The spectra are less sensitive to the grid: with 35,000 cells, the observed flux in the far infrared (60 to 200
+micron) is accurate to within 1% for all grids except the Cartesian grid.
+
+
+\section UserGridStudyConfig Configuring the grid
+
+For all grids, the density in a cell is the average for a number of random positions in that cell, as determined by
+the \em numDensitySamples property of the SamplingOptions. The default value of 100 is fine: a value of 1000 does not
+make a noticeable difference for this model.
+
+For the tree grids, the number of cells is determined by the \em maxFraction property of the DensityTreePolicy. For
+this model, the number of cells is about 3/\em maxFraction for the octree, and 1.5/\em maxFraction for the binary
+tree. For example, a maximum fraction of \f$10^{-5}\f$ leads to about 300,000 cells for an octree. Make sure that \em
+maxLevel is sufficiently high, so that it does not prevent the subdivision of cells that are above the limit.
+
+For the tetrahedral and Voronoi grids, it is important that the cells follow the density. With the \em Uniform policy,
+the error on the optical depth is about 6 to 9 times larger for the same number of cells.
+
+
+\section UserGridStudySummary Summary and recommendations
+
+ - For a model with spherical or axial symmetry, use a 1D or 2D grid.
+ - For a model without symmetry, use an octree or a binary tree. In our tests these grids offer the best accuracy for
+   a given run time, by a wide margin. There is little difference between the two. The octree is slightly faster and
+   uses less memory, while the binary tree is slightly more accurate for the optical depth.
+ - Use a tetrahedral or Voronoi grid for a specific reason, for example to match the cells of an imported snapshot, or
+   to follow a surface that is not aligned with the coordinate axes.
+ - Use a Cartesian, cylindrical, or spherical 3D grid if the structure of the model matches the grid, or if there is
+   not enough memory for one of the other grids.
+ - Avoid instruments exactly along a coordinate axis for a Cartesian or tree grid; a tilt of 5 to 10 degrees is
+   sufficient for a tree grid.
+ - To study the dust temperature or other results that depend on the radiation field, launch at least 30 photon
+   packets per cell. If you increase the number of cells by a factor of 8, increase the number of photon packets by at
+   least a factor of 4.
+ - Always verify that the results have converged for your own model, as described in \ref UserDiscretization. The
+   optimal grid depends on the structure of the model and on the quantities of interest.
+
+*/
