@@ -119,6 +119,7 @@ How SKIRT propagates photon packets, and calculates results that depend on each 
 |-------|------|-------|
 | \image html UserLevel3.png | \image html UserConfig.png   | \ref UserPhotonCycle
 | \image html UserLevel3.png | \image html UserReading.png  | \ref UserPathLengthStretching
+| \image html UserLevel3.png | \image html UserReading.png  | \ref UserHighOpticalDepth
 | \image html UserLevel3.png | \image html UserReading.png  | \ref UserIterations
 
 \section UserGuideResults Instruments, probes, and results

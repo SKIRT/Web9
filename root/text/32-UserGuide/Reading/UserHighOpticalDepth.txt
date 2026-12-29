@@ -1,0 +1,228 @@
+/**
+
+\page UserHighOpticalDepth Simulating high optical depths
+
+\section UserHighOpticalDepthIntro Introduction
+
+In a region of high optical depth, nearly all of the light is absorbed or scattered back. The small amount of light
+that does get through is hard to calculate with the Monte Carlo method, because it is carried by a very small fraction
+of the photon packets. [Camps and Baes (2018)](https://ui.adsabs.harvard.edu/abs/2018ApJ...861...80C/abstract) show
+that the result can be much too low, even if the noise level seems to be acceptable.
+
+This topic uses a simple model with a known solution to investigate the following questions:
+
+ - Which options for the photon packet life cycle produce the correct result?
+ - How many photon packets are needed?
+ - Do the statistics recorded by SKIRT warn the user when the result is wrong?
+
+The options are introduced in \ref UserPhotonCycle, and one of them is studied in more detail in \ref
+UserPathLengthStretching. If you're only interested in the final recommendations, skip to \ref
+UserHighOpticalDepthSummary at the end.
+
+
+\section UserHighOpticalDepthModel The test model
+
+The model is an infinite slab of dust with a uniform density, as in the paper mentioned above. The slab is illuminated
+at the top by an isotropic radiation field. We look at the scattered light that leaves the slab at the bottom, in ten
+directions with a viewing angle that has a cosine \f$\mu\f$ from 0.1 (nearly parallel to the slab) to 1 (perpendicular
+to the slab). The optical depth \f$\tau\f$ from top to bottom ranges from 1 to 50. There are two types of dust:
+
+ - albedo 0.5 with isotropic scattering, as in the paper;
+ - albedo 0.8 with mostly forward scattering (Henyey-Greenstein phase function with asymmetry parameter 0.6).
+
+The exact solution has been calculated with a method that does not use random numbers (discrete ordinates). Because the
+slab is uniform, a single spatial cell suffices to calculate the light that leaves the slab. Dividing the slab into 100
+layers yields the same result, but takes about five times longer. The layers are needed only when one is interested in
+the radiation field inside the slab.
+
+Two properties of the \c PhotonPacketOptions are especially relevant for this test:
+
+ - \em minWeightReduction (default value \f$10^4\f$): a photon packet is terminated when its weight has decreased by
+   more than this factor, relative to its original weight;
+ - \em pathLengthBias (default value 0.5): the fraction \f$\xi\f$ of path lengths that is sampled from a stretched
+   distribution.
+
+
+\section UserHighOpticalDepthFlux Default versus adjusted options
+
+|                                |
+|--------------------------------|
+| ![ ](UserHighTau-Flux.png)     |
+
+The figure above compares the simulated light with the exact solution, for \f$10^8\f$ photon packets per optical depth.
+The upper panels show the intensity, relative to the intensity of the incoming light. The lower panels show the ratio
+of the simulated to the exact intensity for the three highest optical depths.
+
+With the default options (orange), the results are correct for optical depths up to 5 for the dust with albedo 0.5, and
+up to 10 for the dust with albedo 0.8. Beyond that, the light is too faint, and the difference quickly increases with
+optical depth. For an optical depth of 50, hardly any light is left in most directions.
+
+The adjusted options (blue) are as follows:
+
+ - for albedo 0.5: a path length bias of 0.4 and a weight reduction factor of \f$10^{24}\f$;
+ - for albedo 0.8: explicit absorption without forced scattering, in which case the path length bias and the weight
+   reduction factor are not used.
+
+The result, averaged over the ten directions, is now within 1% of the exact solution for optical depths up to 30. For
+an optical depth of 50, the noise is still 4% for albedo 0.8. For albedo 0.5, the result for this optical depth cannot
+be trusted, because it would need many more photon packets (see \ref UserHighOpticalDepthBias).
+
+There are two separate reasons why the default options fail. They are discussed in the next two sections.
+
+
+\section UserHighOpticalDepthWeight The weight reduction factor
+
+Terminating a photon packet with a low weight saves time, but it also discards the light that the photon packet would
+still have contributed. This does not matter as long as the light of interest is much brighter than the discarded
+light. In the slab with albedo 0.5, however, the light at the bottom is extremely faint. The following table lists the
+simulated light relative to the exact solution, averaged over the ten directions, for various values of \em
+minWeightReduction and a path length bias of 0.3 to 0.5. The second column shows the range of the exact intensity,
+relative to the incoming light.
+
+| Optical depth | Exact intensity | \f$10^4\f$ | \f$10^6\f$ | \f$10^8\f$ | \f$10^{10}\f$ | \f$10^{12}\f$ | \f$10^{14}\f$ |
+|----|----------------|------|------|------|------|------|------|
+| 10 | 8e-6 to 8e-5   | 0.90 | 1.00 | 1.00 | 1.00 | .    | .    |
+| 20 | 5e-10 to 8e-9  | 0.14 | 0.50 | 0.96 | 1.00 | 1.00 | 1.00 |
+| 30 | 4e-14 to 7e-13 | 0.05 | .    | .    | 0.69 | 0.95 | 1.00 |
+
+The result is correct if the weight reduction factor is about ten times larger than the inverse of the faintest
+relative intensity. For example, for an optical depth of 20, the faintest light is \f$2\times10^9\f$ times fainter than
+the incoming light, so that a factor of \f$2\times10^{10}\f$ is sufficient. A higher value does not change the result.
+It does increase the run time, usually by at most a factor of about two.
+
+For the dust with albedo 0.8, much more light gets through the slab. The default value is sufficient for an optical
+depth of 10, and values of \f$10^6\f$, \f$10^{10}\f$, and \f$10^{13}\f$ are sufficient for optical depths of 20, 30,
+and 50.
+
+
+\section UserHighOpticalDepthBias The path length bias and explicit absorption
+
+|                                |
+|--------------------------------|
+| ![ ](UserHighTau-Bias.png)     |
+
+The solid curves in the figure above show how many photon packets are needed to obtain a noise level of 2% for the
+light averaged over the ten directions, as a function of the path length bias. The dots indicate the optimal bias. The
+dashed lines show the same number for explicit absorption, which does not use path length stretching. These numbers
+have been calculated from the properties of the slab, assuming a sufficiently high weight reduction factor, and
+verified for a number of cases with series of SKIRT simulations.
+
+For the dust with albedo 0.5, the optimal bias is between 0.3 and 0.5, depending on the optical depth. The default
+value of 0.5 is thus a good choice. Without path length stretching (a bias of zero), the calculation is hardly feasible
+for optical depths above 10. Explicit absorption needs more photon packets than path length stretching with the optimal
+bias, and more time for each photon packet.
+
+For the dust with albedo 0.8, the optimal bias is much smaller, and the default value does not work for an optical
+depth of 20 or more. In each scattering event, the weight of a photon packet is multiplied by the albedo \f$a\f$ and by
+a factor of at most \f$1/(1-\xi)\f$ because of the path length stretching. If the bias is larger than \f$1-a\f$, the
+weight can grow with each scattering event. For an optical depth of 20 or more and a bias of 0.5, the light is
+dominated by photon packets that are so rare and have such a large weight that the variance is infinite. The noise then
+decreases much more slowly than usual when more photon packets are launched.
+
+In this case, explicit absorption is the better choice. Compared to path length stretching with the optimal bias, it
+needs 3, 7, and more than 40 times fewer photon packets for optical depths of 20, 30, and 50. This is only partly
+offset by the calculation time for each photon packet, which is about twice as long. For an optical depth of 10, both
+techniques are about equally efficient. Disabling forced scattering in addition nearly doubles the number of photon
+packets needed, but also reduces the time for each photon packet. There is little reason to do so, because the overall
+gain is small or absent, and the radiation field cannot be stored without forced scattering.
+
+The following table summarizes the number of photon packets needed for a noise level of 2%, for path length stretching
+with the optimal bias and for explicit absorption:
+
+| Optical depth | Albedo 0.5, best bias | Albedo 0.5, expl. abs. | Albedo 0.8, best bias | Albedo 0.8, expl. abs. |
+|----|-------|-------|-------|-------|
+| 10 | 4e4   | 1e5   | 4e4   | 3e4   |
+| 20 | 2e6   | 7e6   | 8e5   | 3e5   |
+| 30 | 1e8   | 5e8   | 2e7   | 2e6   |
+| 50 | 1e12  | 2e12  | 9e9   | 2e8   |
+
+On a desktop computer with 16 threads, all cases up to an optical depth of 30 take a few minutes at most with the best
+options for the given albedo. For an optical depth of 50, the calculation takes less than an hour for albedo 0.8, but
+would take about a month for albedo 0.5. Images and spectra need this number of photon packets for each pixel or
+wavelength bin, so that the practical limits for a more realistic model are lower.
+
+
+\section UserHighOpticalDepthPackets The number of photon packets
+
+|                                |
+|--------------------------------|
+| ![ ](UserHighTau-Packets.png)  |
+
+Launching more photon packets reduces the noise. But does it also change the average result? To answer this question,
+we performed up to 320 independent simulations for each configuration. The figure above shows the typical result (the
+median, solid curve) and the range that includes 68% of the simulations (shaded area) as a function of the number of
+photon packets. The light is again averaged over the ten directions. There are three situations:
+
+ - <b>Adjusted options</b> (blue). The average over many simulations is correct for any number of photon packets.
+   However, if the number of photon packets is too low, a \em single simulation usually yields a result that is too low,
+   because it lacks the rare photon packets with a high weight that carry a significant part of the light. Occasionally,
+   such a photon packet does occur, and the result is too high. For example, for albedo 0.5 and an optical depth of 30,
+   the typical result increases from 0.77 of the exact value for \f$10^4\f$ photon packets, to 0.97 for \f$10^6\f$,
+   and to 1.00 for \f$1.6\times10^7\f$.
+
+ - <b>Weight reduction factor too low</b> (orange, top row). The result converges to a value that is too low. Launching
+   more photon packets does not help.
+
+ - <b>Path length bias too high</b> (orange, bottom row). The typical result is much too low, and it increases very
+   slowly with the number of photon packets. For an optical depth of 30, it increases from 0.005 of the exact value for
+   \f$10^4\f$ photon packets, to 0.2 for \f$10^6\f$, and to 0.4 for \f$1.6\times10^7\f$.
+
+A result that keeps increasing when more photon packets are launched is thus a sign that it cannot be trusted yet. The
+reverse is not true, because a result that does not change can still be wrong if the weight reduction factor is too low.
+
+
+\section UserHighOpticalDepthStats Recorded statistics
+
+SKIRT can record statistics for the light detected by an instrument (see \ref UserStatistics). A result is considered
+to be reliable if the relative error \f$R\f$ and the variance of the variance (VOV) are both below 0.1. To verify this
+rule, we applied it to the individual directions in 160 simulations with \f$10^6\f$ photon packets for each
+configuration. The following table lists the fraction of the results that is considered to be reliable, and the
+fraction of these reliable results that is actually wrong, i.e. that differs from the exact solution by more than three
+times the relative error.
+
+<table>
+<tr><th rowspan="2">Albedo</th><th rowspan="2">Optical depth</th><th colspan="2">Default options</th>
+    <th colspan="2">Adjusted options</th></tr>
+<tr><th>Reliable</th><th>Of which wrong</th><th>Reliable</th><th>Of which wrong</th></tr>
+<tr><td>0.5</td><td>10</td><td>100%</td><td>100%</td><td>100%</td><td>1%</td></tr>
+<tr><td>0.5</td><td>20</td><td>17%</td><td>100%</td><td>72%</td><td>2%</td></tr>
+<tr><td>0.5</td><td>30</td><td>3%</td><td>100%</td><td>14%</td><td>22%</td></tr>
+<tr><td>0.8</td><td>10</td><td>59%</td><td>3%</td><td>100%</td><td>0%</td></tr>
+<tr><td>0.8</td><td>20</td><td>2%</td><td>92%</td><td>100%</td><td>0%</td></tr>
+<tr><td>0.8</td><td>30</td><td>0%</td><td>.</td><td>85%</td><td>1%</td></tr>
+</table>
+
+The statistics usually provide a warning if there are not enough photon packets, or if the path length bias is too high
+(albedo 0.8 with the default options). They cannot be relied on if the weight reduction factor is too low. For albedo
+0.5 and an optical depth of 10, the statistics seem to be perfect, while all results are 1% to 25% too low. This is to
+be expected, because the statistics can take into account only the light that has been detected.
+
+
+\section UserHighOpticalDepthSummary Recommendations
+
+ -# Estimate how faint the light of interest is, relative to the original luminosity, and set \em minWeightReduction to
+    a value that is at least ten times larger than the inverse. If the brightness is hard to estimate, increase the
+    value until the result no longer changes.
+
+ -# Select the other options depending on the albedo of the medium, as listed in the table below.
+
+ -# Increase the number of photon packets until the result no longer changes, and verify that \f$R\f$ and VOV are both
+    below 0.1.
+
+ -# If this is not feasible, the optical depth is too high for the Monte Carlo method. The result is then usually too
+    low, and it should not be used.
+
+| Albedo | \em explicitAbsorption | \em forceScattering | \em pathLengthBias |
+|--------|------------------------|---------------------|--------------------|
+| up to about 0.6 | false | true | 0.4 to 0.5 |
+| higher          | true  | true | 0          |
+
+If the albedo is close to 1, neither technique helps. Do not use explicit absorption if scattering events can change the
+wavelength of a photon packet (see \ref UserPathLengthStretchingExplicitAbs).
+
+These recommendations are based on a slab with two types of dust. The transition between both rows in the table, at an
+albedo of about 0.6, is an estimate. In other models, the light may avoid the regions with a high optical depth, for
+example because it can leave a disk through its surface. Such a model can include much higher optical depths without
+causing the problems described in this topic.
+
+*/

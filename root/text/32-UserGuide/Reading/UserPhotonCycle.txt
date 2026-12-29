@@ -104,7 +104,8 @@ propose the following overall rules of thumb:
 
 - Enable forced scattering except for media that (1) are strongly dominated by scattering, (2) show optical depths
   \f$\tau\gtrsim 0.5\f$, and (3) for which there is no need to store the radiation field.
-- Enable explicit absorption only for media that exhibit stimulated emission.
+- Enable explicit absorption only for media that exhibit stimulated emission, or that have both a high albedo and a
+  high optical depth (see \ref UserHighOpticalDepth).
 
 ### Forced scattering options
 
@@ -113,8 +114,11 @@ photon packet life cycle. The values of these properties are not used if forced 
 
 The \em minWeightReduction property sets the weight reduction factor at which a photon packet is terminated, relative
 to its initial weight. The forced scattering technique requires this criterion because otherwise packets would continue
-to move around in the model indefinitely. The default value is usually appropriate, and needs to be increased only for
-some extreme benchmark models.
+to move around in the model indefinitely. The default value of \f$10^4\f$ is usually appropriate. However, terminating a
+photon packet discards the light that it would still have contributed, so that very faint light is systematically
+underestimated, for example after penetrating a region of high optical depth. In such cases, the value must be at least
+ten times larger than the factor by which the faintest light of interest is fainter than the original luminosity. For
+more information, see \ref UserHighOpticalDepth.
 
 The \em minScattEvents property sets the minimum number of scattering events before a photon packet can be terminated,
 even if its weight has decreased by more than the specified weight reduction factor. The default value of zero (i.e. no
@@ -122,14 +126,17 @@ minimum number of scattering events) is usually appropriate. Increasing this val
 ratio of the N-times scattered flux component when studying the scattering behavior of a model. See the \em
 numScatteringLevels property of Instrument and its description below.
 
-The \em pathLengthBias property sets the fraction of photon packet free path lengths that will sampled from a stretched
-probability distribution as opposed to the regular probability distribution, resulting in longer free paths on average.
-As a result, photon packets more easily penetrate regions of high optical depth in the medium. The default value of 0.5
-is usually appropriate, with the following important caveat. The path length stretching technique cannot be used when
-the wavelength of a photon packet can change during a scattering event. Examples include Compton electron scattering
-and fluorescense (which is implemented as a kind of scattering). SKIRT issues
-a warning when it detects these situations and automatically forces the path length bias value to zero. This warning
-can be silenced by setting \em pathLengthBias to zero in the parameter file.
+The \em pathLengthBias property sets the fraction of photon packet free path lengths that will be sampled from a
+stretched probability distribution as opposed to the regular probability distribution, resulting in longer free paths on
+average. As a result, photon packets more easily penetrate regions of high optical depth in the medium. The default
+value of 0.5 is appropriate for an albedo up to about 0.6. For a higher albedo \f$a\f$, use a value of at most
+\f$1-a\f$, or about half of that at high optical depth. For more information, see \ref UserPathLengthStretching.
+
+The path length stretching technique is ineffective when the wavelength of a photon packet can change during a
+scattering event. Examples include Compton electron scattering and fluorescence (which is implemented as a kind of
+scattering). It is also ineffective when explicit absorption is enabled. SKIRT issues a warning when it detects these
+situations and automatically forces the path length bias value to zero. This warning can be silenced by setting \em
+pathLengthBias to zero in the parameter file.
 
 ## Radiation field
 

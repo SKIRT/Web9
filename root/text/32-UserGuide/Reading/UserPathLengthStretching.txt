@@ -10,7 +10,8 @@ exposed through the \em pathLengthBias property of the \c PhotonPacketOptions in
 effects that cause it to be less desirable (or even not applicable) in certain simulation regimes.
 
 This topic investigates the merits and limitations of PLS as it is implemented in SKIRT. If you're only interested
-in the final conclusions, skip to \ref UserPathLengthStretchingSummary at the end.
+in the final conclusions, skip to \ref UserPathLengthStretchingSummary at the end. For a related study that compares
+simulations of very high optical depths with an exact solution, see \ref UserHighOpticalDepth.
 
 \section UserPathLengthStretchingBackground Background
 
@@ -130,8 +131,14 @@ figure) it already is at 49%, near the theoretical limit of 50%.
 These numbers represent the abort rate for the first interaction. In practice, because packets are forced to interact
 multiple times during their lifetime, the compound multi-interaction rejection probability because of PLS can become
 exceedingly high. As a result, a simulation must launch a very large number of photon packets to generate a sufficient
-number of packets that properly sample the model, making the PLS technique largely ineffective in a regime with optical
-depths well above 20.
+number of packets that properly sample the model.
+
+Moreover, aborting a photon packet discards the light that it would still have contributed. If the light of interest is
+very faint, for example because it has penetrated a region of high optical depth, the result is systematically too low.
+Launching more photon packets does not solve this problem, and the recorded statistics may not reveal it. Instead, the
+value of \em minWeightReduction must be increased. With a sufficiently high value, and with a bias that is adjusted to
+the albedo of the medium, PLS is still effective for slabs with optical depths of 20 to 30. For higher optical depths,
+the number of photon packets needed becomes prohibitive. For more information, see \ref UserHighOpticalDepth.
 
 It should be noted that the slab model forces photon packets to fully travel through the transverse optical depth
 before being observed. In many models photon packets can "escape" the region of high optical depth as a result of the
@@ -195,7 +202,8 @@ the simulation with albedo 0.99, the cumulative bias weight for some photon pack
 These "boosted" packets contribute huge, unrealistic flux peaks in the simulated observables, significantly increasing
 noise and decreasing the corresponding FOM.
 
-In conclusion, the PLS technique does not apply well to scattering-dominated media.
+In conclusion, the PLS technique with the default bias does not apply well to scattering-dominated media. The problem
+can be avoided to some extent by using a lower bias, as discussed in \ref UserPathLengthStretchingOtherValues.
 
 
 \subsection UserPathLengthStretchingKinematics Kinematics
@@ -373,15 +381,21 @@ to determine whether the PLS technique is beneficial for a given type of simulat
 
 \subsection UserPathLengthStretchingOtherValues Other values of the bias parameter
 
-There is no theoretical reason for expecting improved PLS performance for values of the bias parameter \f$\xi\f$ other
-than 0 and 0.5. The parameter controls the fraction of path segments for which a "stretched" interaction point is
-sampled. In simulation regimes where PLS does not perform well, other \f$\xi\f$ values will simply adjust the level of
-bad performance. In cases where PLS does benefit the FOM, \f$\xi\f$ values below 0.5 will lower the benefit, while
-\f$\xi\f$ values above 0.5 will cause larger bias factors, resulting in higher noise levels (see \ref
-UserPathLengthStretchingForced). Without carrying out an in-depth study, various spot checks (not shown here) seem to
-confirm this reasoning.
+The bias parameter \f$\xi\f$ controls the fraction of path segments for which a "stretched" interaction point is
+sampled. In each scattering event, PLS multiplies the weight of a photon packet by a factor of at most \f$1/(1-\xi)\f$
+(see \ref UserPathLengthStretchingForced), while the absorption multiplies it by the albedo \f$a\f$. The weight thus
+cannot grow as long as \f$\xi\le 1-a\f$. For higher values, some photon packets may reach a very large weight, as
+described in \ref UserPathLengthStretchingHighAlbedo. The appropriate value therefore depends on the albedo of the
+medium:
 
-Consequently, users should configure \f$\xi=0\f$ to disable PLS and \f$\xi=0.5\f$ to enable it.
+ - For an albedo up to about 0.6, the default value of 0.5 is a good choice. At high optical depth, a slightly lower
+   value may perform somewhat better, but the difference is small.
+ - For a higher albedo, use a value of at most \f$1-a\f$, or about half of that at high optical depth. The FOM can
+   improve by an order of magnitude or more compared to the default value.
+ - For an albedo very close to 1, this leaves no room for PLS. Disable it by configuring \f$\xi=0\f$.
+
+Values above 0.5 cause larger bias factors without offering a benefit. For a comparison of bias values for a slab with
+various optical depths, see \ref UserHighOpticalDepthBias.
 
 
 \subsection UserPathLengthStretchingIterations Iterations and secondary emission
@@ -410,18 +424,20 @@ decoupled from the (necessarily non-negative) scattering cross section, it can r
 than a loss, supporting stimulated emission that may exceed the absorption in some (or all) cells along the path.
 
 The PLS results discussed in the previous sections were performed with EA disabled. Here we offer some results related
-to EA based on spot checks rather than an in-depth study:
+to EA. Except for the results at high optical depth, they are based on spot checks rather than an in-depth study:
 
  - It virtually never pays to enable both PLS and EA at the same time.
  - When the medium is strongly scattering-dominated, enabling EA does not improve performance
    over the classic photon cycle because there is not enough absorption to handle explicitly.
  - In a regime with significant absorption, enabling EA offers a benefit that is comparable to PLS.
- - For higher optical depths, EA sometimes seems to perform better than PLS. However, just as with PLS, the
+ - For a slab with an optical depth of 20 or more, the result depends on the albedo (see \ref UserHighOpticalDepthBias).
+   EA performs clearly better than PLS for an albedo of 0.8, and worse for an albedo of 0.5. Just as with PLS, the
    calculated result is not necessarily converged (i.e. the flux creeps up slowly with more photon packets).
  - EA fails dramatically for the X-ray gas regime, where scattering events often significantly update
    the photon wavelength (elastic scattering, fluorescence).
 
-There seems to be no reason to recommend enabling EA other than, evidently, for media with stimulated emission.
+Consequently, we recommend enabling EA only for media with both a high albedo and a high optical depth and, evidently,
+for media with stimulated emission.
 
 
 \section UserPathLengthStretchingSummary Summary
@@ -430,13 +446,18 @@ There seems to be no reason to recommend enabling EA other than, evidently, for 
 |-------------------|---------|------------------------|---------------------|--------------------|
 | balanced albedo, no extreme optical depth | dust in galaxies (UV-submm) | false | true | 0.5 |
 | . the above with moving media | . | false | true | 0.5 |
-| extreme optical depth | depends on geometry | false | true | 0 |
+| high albedo, no extreme optical depth | dust with a high albedo | false | true | 1 − albedo |
+| extreme optical depth, albedo up to 0.6 (**) | depends on geometry | false | true | 0.4 to 0.5 |
+| extreme optical depth, higher albedo (**) | depends on geometry | true | true | 0 |
 | scattering-dominated, no dispersion (*) | Thomson electrons | false | false | 0 |
 | scattering dispersion (*) | Compton electrons; XRay gas | false | true | 0 |
 | resonant scattering | Lyman-alpha line | false | false | 0 |
 | stimulated emission | NonLTE gas lines | true | true | 0 |
 
 (*) Scattering dispersion: scattering events update the photon wavelength (elastic scattering, fluorescence)
+
+(**) Also increase the value of \em minWeightReduction, and verify the convergence of the results; see \ref
+UserHighOpticalDepthSummary.
 
 
 \note When enabling PLS in a simulation that previously was run without PLS, see the cautionary note in \ref
