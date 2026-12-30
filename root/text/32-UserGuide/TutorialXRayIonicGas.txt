@@ -1,12 +1,11 @@
-
 /**
 
-\page TutorialXRayIonicGas X-ray line transfer in photoionised gas
+\page TutorialXRayIonicGas X-ray line transfer in photoionized gas
 
-This tutorial introduces the simulation of X-ray line transfer in photoionised gas using SKIRT.
-The model consists of a spherical wind photoionised by X-rays from the inner accretion disc of an X-ray binary.
+This tutorial introduces the simulation of X-ray line transfer in photoionized gas using SKIRT.
+The model consists of a spherical wind photoionized by X-rays from the inner accretion disk of an X-ray binary.
 You will investigate the formation of P Cygni profiles and the angular distribution of resonance lines
-from highly ionised ions. You will create a ski file, perform the simulation, and plot the
+from highly ionized ions. You will create a ski file, perform the simulation, and plot the
 emergent spectra at different viewing angles.
 
 \section TutorialXRayIonicGasPre Getting ready
@@ -16,7 +15,7 @@ otherwise acquired the working knowledge introduced there. At the very least, be
 have installed the SKIRT code.
 
 To complete this tutorial, you will need a tabulated spectrum for the primary X-ray source. We assume a
-multitemperature disc blackbody spectrum with an inner disc temperature of 3.0 keV. You can create the
+multitemperature disk blackbody spectrum with an inner disk temperature of 3.0 keV. You can create the
 tabulated %SED using the following Python script.
 
 \code{.py}
@@ -33,7 +32,7 @@ The header of the resulting text file identifies the quantity and units in each 
 \verbatim
 # Column 1: wavelength (keV)
 # Column 2: specific luminosity (1/s/keV)
-1.000000000000000056e-01 8.964221394670383702e+00
+1.000000000000000056e-01 8.958784503901348728e+00
 ...
 \endverbatim
 
@@ -44,7 +43,7 @@ As an alternative to running the above Python script, you can download the file 
 provided in the table below and put it into your local working directory.
 
 <TABLE>
-<TR><TH>Disc blackbody %SED</TH>
+<TR><TH>Disk blackbody %SED</TH>
         <TD><a href="https://sciences.ugent.be/skirtextdat/SKIRTC/Tutorials/DiskbbSED.txt">DiskbbSED.txt</a>
             (right-click & download/save)</TD>
 </TABLE>
@@ -100,7 +99,7 @@ level of the user. For this tutorial, select the \em Regular level.
 \endverbatim
 
 As discussed in a previous tutorial (see \ref TutorialBasicsMonoUni), SKIRT offers several options for the
-output units. For the gas around the accretion disc in this X-ray binary, select stellar units.
+output units. For the gas around the accretion disk in this X-ray binary, select stellar units.
 Use photon energy in keV as the spectral variable and counts per unit energy as the flux output style.
 
 \subsection TutorialXRayIonicGasSim Simulation mode
@@ -122,9 +121,9 @@ As discussed in a previous tutorial (see \ref TutorialBasicsMonoSim), the answer
 wavelength regime of the simulation (oligochromatic or panchromatic) and sets the overall scheme for handling media in
 the simulation.
 
-The X-ray processes available in \ref XRayIonicGasMix include photoabsorption, fluorescence, recombination,
-electron scattering, and resonant scattering. The first four are available in "Extinction only" mode.
-To include resonant scattering in this tutorial, select "Extinction only with resonant line scattering (e.g. Lyman-alpha)".
+The X-ray processes available in \ref XRayIonicGasMix include photoabsorption, fluorescence, recombination, electron
+scattering, and resonant scattering. The first four are available in "Extinction only" mode. To include resonant
+scattering in this tutorial, select "Extinction only with resonant line scattering (e.g. Lyman-alpha)".
 
 \subsection TutorialXRayIonicGasPho Photon packets
 
@@ -155,7 +154,7 @@ Set the source redshift to zero.
 
 The source system requests the limits of the wavelength range to be considered for the primary sources. Keep in mind
 that the shortest wavelength corresponds to the highest photon energy, and vice versa. The iron lines of interest
-lie between about 6 and 7 keV. Higher-energy photons can also ionise the gas and thus contribute to line
+lie between about 6 and 7 keV. Higher-energy photons can also ionize the gas and thus contribute to line
 emission through subsequent recombination cascades. Set the primary source range to 6–20 keV.
 
 \verbatim
@@ -169,7 +168,7 @@ emission through subsequent recombination cascades. Set the primary source range
  ? Enter the position of the point source, z component ]-∞ AU,∞ AU[ (0 AU):
 \endverbatim
 
-Model the inner accretion disc as a point source at the origin by accepting the default coordinates.
+Model the inner accretion disk as a point source at the origin by accepting the default coordinates.
 
 \verbatim
    Possible choices for the angular luminosity distribution of the emission:
@@ -190,8 +189,8 @@ Model the inner accretion disc as a point source at the origin by accepting the 
  ? Enter the bulk velocity of the source, z component [-1e5 km/s,1e5 km/s] (0 km/s):
 \endverbatim
 
-Select the Netzer accretion disc emission profile (see \ref NetzerAngularDistribution) and keep the default
-symmetry axis, which points in the positive z direction. Accept the defaults for unpolarised emission and
+Select the Netzer accretion disk emission profile (see \ref NetzerAngularDistribution) and keep the default
+symmetry axis, which points in the positive z direction. Accept the defaults for unpolarized emission and
 no bulk velocity of the source.
 
 \verbatim
@@ -204,7 +203,7 @@ no bulk velocity of the source.
  ? Enter the name of the file with the spectral energy distribution: DiskbbSED.txt
 \endverbatim
 
-Load the spectrum of the inner accretion disc from the file \c DiskbbSED.txt that you created or downloaded earlier.
+Load the spectrum of the inner accretion disk from the file \c DiskbbSED.txt that you created or downloaded earlier.
 
 \verbatim
    Possible choices for the type of luminosity normalization for the source:
@@ -222,8 +221,8 @@ Load the spectrum of the inner accretion disc from the file \c DiskbbSED.txt tha
  ? Enter the integrated luminosity for the given wavelength range ]0 erg/s,∞ erg/s[: 1e38 erg/s
 \endverbatim
 
-Normalise the source spectrum by its integrated luminosity over a custom wavelength range. Enter 30 keV for
-the shortest wavelength and 0.1 keV for the longest. Set the disc luminosity over this range to
+Normalize the source spectrum by its integrated luminosity over a custom wavelength range. Enter 30 keV for
+the shortest wavelength and 0.1 keV for the longest. Set the disk luminosity over this range to
 \f$1\times 10^{38}~\mathrm{erg}\,\mathrm{s}^{-1}\f$.
 
 \verbatim
@@ -233,7 +232,7 @@ the shortest wavelength and 0.1 keV for the longest. Set the disc luminosity ove
  ? Enter one of these numbers or zero to terminate the list [0,12] (2): 0
 \endverbatim
 
-When asked for a second source component, enter zero to terminate the list. 
+When asked for a second source component, enter zero to terminate the list.
 
 \subsection TutorialXRayIonicGasAcc Acceleration scheme
 
@@ -251,7 +250,7 @@ are easily trapped in the medium. In the optically thick regime, they may underg
 scatterings before shifting into the wings and escaping the medium. The run time can
 therefore be long for resonant lines with extremely high optical depths, such as hydrogen Ly\f$\alpha\f$, and an
 acceleration scheme that shifts photons into the wings more quickly may be needed.
-In this tutorial, however, we focus on resonance lines of ionised iron, for which the optical
+In this tutorial, however, we focus on resonance lines of ionized iron, for which the optical
 depths in our model are at most about 10. We do not need acceleration, so
 select "No acceleration".
 
@@ -274,7 +273,7 @@ select "No acceleration".
  ? Enter the power-law exponent ]-∞,∞[: 0
 \endverbatim
 
-To add the photoionised wind, select a transfer medium with a built-in geometry (the default option).
+To add the photoionized wind, select a transfer medium with a built-in geometry (the default option).
 Choose a shell geometry with an inner radius of \f$1.0\times 10^{10}\f$ cm and an outer radius of
 \f$1.0\times 10^{12}\f$ cm. Set the radial power-law exponent to zero for a uniform density within the shell.
 
@@ -290,15 +289,14 @@ Choose a shell geometry with an inner radius of \f$1.0\times 10^{10}\f$ cm and a
  ? Enter the temperature of the gas [3 K,1e9 K] (1e4 K): 1e7 K
 \endverbatim
 
-Next, select the gas mix that implements ionic processes at X-ray wavelengths (see \ref XRayIonicGasMix).
-Specify the ions you want to include in the simulation, enter their abundances in the same order,
-and set the gas temperature. We are interested in X-ray lines from ionised iron, so we include lithium-, helium-, and hydrogen-like
-iron (Fe+23, Fe+24, and Fe+25, respectively). We include lithium-like iron because inner-shell photoionisation of Fe+23 can populate 
-excited levels of Fe+24 and produce He-like line emission. We also include fully ionised hydrogen and helium
-(H+1 and He+2) because they supply most of the free electrons in this highly ionised gas.
-We assume a gas temperature of \f$1.0\times 10^{7}\f$ K.
-In research applications, the ionic abundances and gas temperature can be obtained by solving
-the equations for photoionisation and thermal equilibrium.
+Next, select the gas mix that implements ionic processes at X-ray wavelengths (see \ref XRayIonicGasMix). Specify the
+ions you want to include in the simulation, enter their abundances in the same order, and set the gas temperature. We
+are interested in X-ray lines from ionized iron, so we include lithium-, helium-, and hydrogen-like iron (Fe+23, Fe+24,
+and Fe+25, respectively). We include lithium-like iron because inner-shell photoionization of Fe+23 can populate excited
+levels of Fe+24 and produce He-like line emission. We also include fully ionized hydrogen and helium (H+1 and He+2)
+because they supply most of the free electrons in this highly ionized gas. We assume a gas temperature of
+\f$1.0\times 10^{7}\f$ K. In research applications, the ionic abundances and gas temperature can be obtained by solving
+the equations for photoionization and thermal equilibrium.
 
 \verbatim
    Possible choices for the type of normalization for the amount of material:
@@ -316,11 +314,11 @@ the equations for photoionisation and thermal equilibrium.
  ? Enter the number column density along this axis ]0 1/cm2,∞ 1/cm2[: 2e22
 \endverbatim
 
-Normalise the shell by specifying the hydrogen column density along a coordinate axis. SKIRT measures this
-column across the full diameter, so the path crosses the shell twice. To obtain a radial column density of
-\f$N_\mathrm{H} = 10^{22}~\mathrm{cm}^{-2}\f$ from the central source outwards, enter
-\f$2 \times 10^{22}~\mathrm{cm}^{-2}\f$. The choice of axis is arbitrary for this spherical shell. The column density
-of each ion along the chosen axis is set to the hydrogen column density multiplied by its ionic abundance specified above.
+Normalize the shell by specifying the hydrogen column density along a coordinate axis. SKIRT measures this column across
+the full diameter, so the path crosses the shell twice. To obtain a radial column density of
+\f$N_\mathrm{H} = 10^{22}~\mathrm{cm}^{-2}\f$ from the central source outward, enter
+\f$2 \times 10^{22}~\mathrm{cm}^{-2}\f$. The choice of axis is arbitrary for this spherical shell. The column density of
+each ion along the chosen axis is set to the hydrogen column density multiplied by its ionic abundance specified above.
 
 \verbatim
    Possible choices for the spatial distribution of the velocity, if any:
@@ -356,7 +354,7 @@ When asked for a second medium component, enter zero to terminate the list.
 
 The first option specifies the number of random locations sampled within each spatial cell to estimate its total
 mass. A higher value improves the accuracy of the mass distribution, especially in regions with steep density
-gradients, but increases the initial setup time. The second option specifies how to combine the bulk velocities of 
+gradients, but increases the initial setup time. The second option specifies how to combine the bulk velocities of
 multiple medium components in each cell. For this tutorial, accept the default values.
 
 \verbatim
@@ -370,7 +368,7 @@ multiple medium components in each cell. For this tutorial, accept the default v
  ? Enter the outer radius of the grid ]0 AU,∞ AU[: 1e12 cm
 \endverbatim
 
-SKIRT discretises the medium on a spatial grid, i.e. a collection of small cells in which properties such as medium
+SKIRT discretizes the medium on a spatial grid, i.e. a collection of small cells in which properties such as medium
 density are considered to be uniform. For this model, choose a 3D spatial grid in spherical coordinates.
 
 Set the inner and outer radii of the grid to match those of the shell, \f$10^{10}\f$ cm and
@@ -408,7 +406,7 @@ Set the inner and outer radii of the grid to match those of the shell, \f$10^{10
 
 Next, you configure the distribution of cells in the grid. For the radial direction, choose a linear mesh with a single
 bin, since the gas density, temperature, ionic abundances and radial outflow speed are independent of radius.
-Choose a linear mesh with 36 bins in the polar direction and a linear mesh with 72 bins in the azimuthal 
+Choose a linear mesh with 36 bins in the polar direction and a linear mesh with 72 bins in the azimuthal
 direction to resolve the variation in the direction of the velocity vector.
 
 \subsection TutorialXRayIonicGasInst Instrument system
@@ -419,7 +417,7 @@ direction to resolve the variation in the direction of the velocity vector.
  ? Enter one of these numbers or zero to select none [0,1] (1): 0
 \endverbatim
 
-Enter zero to skip the pool of named wavelength grids. This pool allows instruments and probes to 
+Enter zero to skip the pool of named wavelength grids. This pool allows instruments and probes to
 refer to a wavelength grid by name. In this tutorial, each %SED instrument defines its own grid.
 
 \verbatim
@@ -449,17 +447,15 @@ refer to a wavelength grid by name. In this tutorial, each %SED instrument defin
  ? Do you want to record information for calculating statistical properties? [yes/no] (no):
 \endverbatim
 
-Configure two %SED instruments named I00_FeHea and I00_FeLya to produce high-resolution X-ray spectra 
-of the Fe XXV He\f$\alpha\f$ and Fe XXVI Ly\f$\alpha\f$ lines, respectively. For each instrument, select the default 
-logarithmic wavelength grid and specify 200 grid points. Set the energy range to 6.62–6.72 keV for I00_FeHea
-and 6.94–6.99 keV for I00_FeLya. Set both instruments to a distance of 1 kpc and an inclination of 0 
-degrees. Keep the default azimuth angle of 0 degrees and the default orientation about the line of sight (a roll angle of 0 degrees).
-When prompted to record the flux components separately, answer "yes". In addition to the total observed
-flux (column 2), SKIRT will report the direct primary flux (column 4), the scattered primary flux
-(column 5), and the secondary flux. In this simulation mode, fluorescence and recombination are treated
-as emulated secondary emission and contribute to the secondary flux. 
-For this tutorial, leave both the polarisation and statistics options at their 
-default value of "no".
+Configure two %SED instruments named I00_FeHea and I00_FeLya to produce high-resolution X-ray spectra of the Fe XXV
+He\f$\alpha\f$ and Fe XXVI Ly\f$\alpha\f$ lines, respectively. For each instrument, select the default logarithmic
+wavelength grid and specify 200 grid points. Set the energy range to 6.62–6.72 keV for I00_FeHea and 6.94–6.99 keV for
+I00_FeLya. Set both instruments to a distance of 1 kpc and an inclination of 0 degrees. Keep the default azimuth angle
+of 0 degrees and the default orientation about the line of sight (a roll angle of 0 degrees). When prompted to record
+the flux components separately, answer "yes". In addition to the total observed flux (column 2), SKIRT will report the
+direct primary flux (column 4), the scattered primary flux (column 5), and the secondary flux. In this simulation mode,
+fluorescence and recombination are treated as emulated secondary emission and contribute to the secondary flux. For this
+tutorial, leave both the polarization and statistics options at their default value of "no".
 
 When asked for a third instrument, enter zero to terminate the list.
 
@@ -489,7 +485,7 @@ When asked for a third instrument, enter zero to terminate the list.
  ? Enter one of these numbers or zero to terminate the list [0,13] (1): 0
 \endverbatim
 
-Select "Convergence: cuts of the medium density along the coordinate planes" and name the probe 
+Select "Convergence: cuts of the medium density along the coordinate planes" and name the probe
 "density". Next, select "Internal spatial grid: bulk velocity of the medium" and name the probe
 "velocity". For the velocity probe, accept the default, "Default planar cuts along the coordinate planes",
 so that both probes sample the same three planes. When prompted for a third probe, enter zero to end the list.
@@ -502,15 +498,15 @@ Open \c IonicGas.ski and make two changes.
 First, enable resonant scattering in the gas mix by changing \c resonantScattering="false" to
 \c resonantScattering="true".
 
-Second, add instruments to record the Fe XXV He\f$\alpha\f$ and Fe XXVI Ly\f$\alpha\f$ spectra at inclinations from 0 to 90 degrees
-in steps of 10 degrees. The two existing instruments cover 0 degrees. For each additional inclination, copy
-both instrument entries and update their inclinations and names. Follow the same naming pattern throughout,
-from I10_FeHea and I10_FeLya at 10 degrees to I90_FeHea and I90_FeLya at 90 degrees.
+Second, add instruments to record the Fe XXV He\f$\alpha\f$ and Fe XXVI Ly\f$\alpha\f$ spectra at inclinations from 0 to
+90 degrees in steps of 10 degrees. The two existing instruments cover 0 degrees. For each additional inclination, copy
+both instrument entries and update their inclinations and names. Follow the same naming pattern throughout, from
+I10_FeHea and I10_FeLya at 10 degrees to I90_FeHea and I90_FeLya at 90 degrees.
 
-You can also change the treatment of electron scattering. By default, \c electronScattering is 
+You can also change the treatment of electron scattering. By default, \c electronScattering is
 set to \c Free, which treats all electrons as free for Compton scattering.
 You can set it to \c None to disable electron scattering, to \c FreeWithPolarization to include
-polarisation in free-electron Compton scattering, or to \c FreeBound to interpolate between
+polarization in free-electron Compton scattering, or to \c FreeBound to interpolate between
 free- and bound-electron Compton scattering. For this tutorial, keep the default setting.
 
 When using forced scattering, it is recommended to increase \c minWeightReduction from
@@ -580,13 +576,13 @@ plt.show()
 
 \image html TutorialXRayIonicGasPcy.png
 
-The density is uniform within the shell. The wind has a constant radial speed, so the x component of its
-velocity changes sign across the origin in the xy plane. The plotted spectra show the total flux.
-At inclinations of 0, 30, and 60 degrees, the Fe XXV w and y lines and the Fe XXVI Ly\f$\alpha_1\f$ and Ly\f$\alpha_2\f$ lines show
-P Cygni profiles, with blueshifted absorption in the direct primary flux and emission in the scattered primary and secondary fluxes.
-The continuum weakens with increasing inclination because the Netzer profile favours emission towards the poles. 
-At 90 degrees, the direct primary flux vanishes, leaving only the scattered primary and secondary
-fluxes, in which the emission lines are clearly visible.
+The density is uniform within the shell. The wind has a constant radial speed, so the x component of its velocity
+changes sign across the origin in the xy plane. The plotted spectra show the total flux. At inclinations of 0, 30, and
+60 degrees, the Fe XXV w and y lines and the Fe XXVI Ly\f$\alpha_1\f$ and Ly\f$\alpha_2\f$ lines show P Cygni profiles,
+with blueshifted absorption in the direct primary flux and emission in the scattered primary and secondary fluxes. The
+continuum weakens with increasing inclination because the Netzer profile favors emission toward the poles. At 90
+degrees, the direct primary flux vanishes, leaving only the scattered primary and secondary fluxes, in which the
+emission lines are clearly visible.
 
 \subsection TutorialXRayIonicGasAng Angular distribution
 
@@ -650,9 +646,9 @@ weighted sum of monopole (isotropic) and dipole scattering. The respective weigh
 the difference \f$\Delta J = J_\mathrm{upper} - J\f$, as shown in the \ref t01 "table below".
 
 The weights \f$(E_1,E_2)\f$ are \f$(0,1)\f$ for w, \f$(1/2,1/2)\f$ for Ly\f$\alpha_1\f$, and \f$(1,0)\f$ for
-Ly\f$\alpha_2\f$. In this model, most of the incident disc radiation is directed towards the poles. An observer near
-the equatorial plane sees this radiation after it scatters through angles closer to 90 degrees, where
-dipole scattering is weakest. Thus w weakens relative to Ly\f$\alpha_1\f$, and Ly\f$\alpha_1\f$ weakens relative to Ly\f$\alpha_2\f$, as the
+Ly\f$\alpha_2\f$. In this model, most of the incident disk radiation is directed toward the poles. An observer near the
+equatorial plane sees this radiation after it scatters through angles closer to 90 degrees, where dipole scattering is
+weakest. Thus w weakens relative to Ly\f$\alpha_1\f$, and Ly\f$\alpha_1\f$ weakens relative to Ly\f$\alpha_2\f$, as the
 viewing inclination increases.
 
 \anchor t01
