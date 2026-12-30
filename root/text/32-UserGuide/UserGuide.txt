@@ -86,6 +86,7 @@ X-ray processes, resonant scattering, and line transfer in gas.
 | Level | Type | Topic |
 |-------|------|-------|
 | \image html UserLevel1.png | \image html UserTutorial.png | \ref TutorialXRayTorus
+| \image html UserLevel2.png | \image html UserTutorial.png | \ref TutorialXRayIonicGas
 | \image html UserLevel3.png | \image html UserConfig.png   | \ref UserLymanAlpha
 | \image html UserLevel3.png | \image html UserConfig.png   | \ref UserNonLTELines
 
