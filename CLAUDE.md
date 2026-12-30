@@ -12,7 +12,7 @@ The Web9 repository does not follow the fork-and-pull workflow used by `SKIRT9`/
 
 - `root/text/` — the hand-written page source, in Doxygen-flavored text files (`\page`, `\section`, etc.), organized into numbered top-level sections that map directly to the site's navigation:
   - `10-Home`, `20-Community` (`21-Publications`, `22-Benchmarks`, `23-Contributing`, `24-Legal`, `25-Contact`)
-  - `30-Documentation`, with four guides as subsections: `31-InstallationGuide`, `32-UserGuide` (with `Reading`/`Tutorials` subdirectories), `33-DeveloperGuide`, `34-AdministratorGuide`
+  - `30-Documentation`, with four guides as subsections: `31-InstallationGuide`, `32-UserGuide` (tutorial pages have a name starting with `Tutorial`, other topics with `User`), `33-DeveloperGuide`, `34-AdministratorGuide`
   - `40-Reference` — a landing page only; the actual reference content is generated (see below)
 - `root/text-generated/` — Doxygen input pages that are *generated* (by Python scripts run from `stageWebSite.sh`, not hand-edited) from other sources: the publications database, the SKIRT resource-pack directory listing, and — most relevantly for SKIRT/PTS development — `SkiFileHelpProperties.txt`/`SkiFileHelpSubclasses.txt`, derived from the SMILE schema produced by the SKIRT build.
 - `root/images/` — embedded images, mirroring the `text/` section structure. Use PNG (or JPEG for photos); do not embed PDFs.
