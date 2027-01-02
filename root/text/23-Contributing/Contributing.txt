@@ -51,28 +51,35 @@ last name.
 - Peter Camps
 - Marjorie Decleir
 - Gert De Geyter
-</TD><TD>
 - Ilse De Looze
 - Jacopo Fritz
+</TD><TD>
 - Andrea Gebek
 - Tom Hendrix
 - Anand Utsav Kapoor
 - Arno Lauwers
+- Christopher Lovell
 - Kosei Matsumoto
-</TD><TD>
+- Yuto Mochizuki
 - Alexander Mosenkov
+</TD><TD>
 - Christian Peest
+- Ulises Reyes-Amador
 - Waad Saftly
+- Naoto Sameshima
+- Dylan Simon
 - Marko Stalevski
 - James Trayford
 - Ana Trčka
 </TD><TD>
+- Sebastián Uribe Ruiz
 - Bert Vandenbroucke
 - Bert Vander Meulen
 - Dries Van De Putte
 - Sebastiaan Vandewoude
 - Sam Verstocken
 - Sébastien Viaene
+- Qi Zeng
 </TD></TR>
 </TABLE>
 
@@ -88,8 +95,8 @@ the SKIRT organization to which new contributions should be directed.
 
 | Repository | Description
 |------------|------------
-| [SKIRT9](https://github.com/SKIRT/SKIRT9) | SKIRT 9 C++ source code
-| [PTS9](https://github.com/SKIRT/PTS9) | Python Toolkit for SKIRT 9
+| [SKIRT9](https://github.com/SKIRT/SKIRT9) | SKIRT C++ source code
+| [PTS9](https://github.com/SKIRT/PTS9) | Python Toolkit for SKIRT
 | [Web9](https://github.com/SKIRT/Web9) | Additional documentation for the web site
 
 Reference documentation is embedded in the source code as special comment blocks in [Doxygen](https://doxygen.nl)
@@ -110,11 +117,12 @@ procedure enables contributors to verify changes in the documentation before ini
 Doxygen is installed on their system).
 
 To allow combining the documentation from the various repositories into a single web site, the Web9 repository also
-contains a \c stageWebsite.sh procedure to locally build the complete web site from a local copy of the relevant
-repositories (SKIRT9, PTS9, Web9). This procedure uses MATHJAX to render LaTeX formulas, which avoids the many images
-created by an explicit conversion, and leads to a much more pleasing formula presentation. While any contributor can
-stage the web site, assuming they have a local copy of all relevant repositories, only a SKIRT Core Team member can
-actually publish the web site because it requires write access rights to the web server.
+contains a \c stageWebSite.sh procedure to locally build the complete web site from a local copy of the relevant
+repositories. This procedure uses MathJax to render LaTeX formulas, which avoids the many images created by an explicit
+conversion, and leads to a much more pleasing formula presentation. While any contributor can stage the web site, only
+a SKIRT Core Team member can actually publish it because this requires write access rights to the web server.
+
+For more information, see \ref DevDocs.
 
 
 \section ContributingData Data
@@ -127,8 +135,8 @@ server. Examples of extra data files include:
  - Example data used in tutorials on SKIRT or PTS.
  - %Configuration, input and reference data for SKIRT benchmark tests.
 
-These data files are prepared and published by a SKIRT Core Team member. There is at this point no automated workflow for
-other contributors to participate in this effort, although many of the procedures are available as part of PTS. For
+These data files are prepared and published by a SKIRT Core Team member. There is at this point no automated workflow
+for other contributors to participate in this effort, although many of the procedures are available as part of PTS. For
 example, contributors can locally prepare and use new SKIRT stored table resource files by adjusting or extending the
 appropriate PTS functions.
 
@@ -146,8 +154,7 @@ Because the repositories are public, any GitHub user has read access and can pos
 <TR><TD>
 [SKIRT <b>Contributor</b> Team](https://github.com/orgs/SKIRT/teams/contributor)
 </TD><TD>
-Members of this team have access to the SKIRT Contributor Team page so that they can participate in project-wide
-discussions and receive SKIRT-related broadcast notifications
+Members of this team have a specific interest in SKIRT, and may occasionally receive news about the project
 </TD></TR>
 <TR><TD>
 [SKIRT <b>Core</b> Team](https://github.com/orgs/SKIRT/teams/core)
@@ -157,16 +164,8 @@ pull requests (e.g., closing issues or merging pull requests)
 </TD></TR>
 </TABLE>
 
-Users with a specific interest in SKIRT are encouraged to become a member of the SKIRT Contributor Team. Notifications
-about important events (e.g., a new major feature becoming available, or an upcoming SKIRT user group meeting) will be
-broadcast to SKIRT Contributor Team members through the team page. The team page also facilitates discussions that are
-not directly related to a particular technical issue. For example, there could be discussions about a given SKIRT use
-case or about an upcoming conference in a related field.
-
-To become a member of the SKIRT Contributor Team, contact the SKIRT Core Team (see \ref Contact).
-
-For more information on GitHub team discussions, see
-[GitHub help](https://help.github.com/en/articles/about-team-discussions).
+To become a member of the SKIRT Contributor Team, contact the SKIRT Core Team (see \ref Contact). There are no regular
+updates at this time, but the SKIRT Core Team may inform the members about important news.
 
 
 \section ContributingIssues GitHub issues
@@ -185,19 +184,20 @@ The SKIRT Core Team is responsible for following up on and eventually closing is
 To post an issue:
  - Browse to the SKIRT repository for which this issue is relevant (see section \ref ContributingRepositories above).
  - Select the "Issues" tab.
- - Click the green "New Issue" button.
+ - Click the "New issue" button.
  - Select one of "Bug report", "Feature request", or "Usage question".
  - Add a title and complete all relevant sections in the provided template.
- - Click the green "Submit" button.
+ - Submit the issue.
 
-For more information on GitHub issues, see [GitHub help](https://help.github.com/en/articles/about-issues).
+For more information on GitHub issues, see the [GitHub documentation](https://docs.github.com/en/issues).
 
 
 \section ContributingPullRequests GitHub pull requests
 
 The repositories in the SKIRT organization use the GitHub \em fork \em and \em pull workflow model. Anyone can fork a
 repository, push changes to their personal fork, and initiate a pull request. The changes can be pulled into the
-original repository by a SKIRT Core Team member, possibly after discussion and/or being adjusted in one or more iterations.
+original repository by a SKIRT Core Team member, possibly after discussion and/or being adjusted in one or more
+iterations.
 
 To get started with contributing to one of the SKIRT project repositories:
  - On the GitHub web site, fork the relevant repository (see section \ref ContributingRepositories above).

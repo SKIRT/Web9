@@ -6,10 +6,10 @@
 
 © Astronomical Observatory, Ghent University.
 
-The code and documentation in the SKIRT project repositories is open source and is freely available for use under the
+The code and documentation in the SKIRT project repositories are open source and are freely available for use under the
 terms of the GNU Affero General Public License version 3, as published by the Free Software Foundation. A copy of this
 license can be found in the file \ref LicenseText "LICENSE.txt" provided in each repository of the SKIRT project, or at
-<http://www.gnu.org/licenses/>.
+<https://www.gnu.org/licenses/>.
 
 We invite you to use the SKIRT code or other portions of this project in your work. If you do so, we kindly ask that
 you cite the relevant papers; see \ref Citing.
@@ -19,10 +19,12 @@ you cite the relevant papers; see \ref Citing.
 The SKIRT project includes source code from the following third-party libraries:
 
  - <b>CFITSIO</b> developed by NASA's HEASARC;
-   see <http://heasarc.gsfc.nasa.gov/docs/software/fitsio/fitsio.html>.
+   see <https://heasarc.gsfc.nasa.gov/fitsio/>.
  - <b>Voro++</b> described in Rycroft (2009, Chaos, 19);
-   see <http://math.lbl.gov/voro++/>.
+   see <https://math.lbl.gov/voro++/>.
+ - <b>TetGen</b> described in Si (2015, ACM Transactions on Mathematical Software, 41);
+   see <https://wias-berlin.de/software/tetgen/>.
 
-Please refer to the original licensing conditions for each of these third party software libraries.
+Please refer to the original licensing conditions for each of these third-party software libraries.
 
 */

@@ -2,8 +2,11 @@
 
 \page Contact Contact
 
-While we encourage user interaction through the online mechanisms described in the \ref Contributing section, you can
-contact the SKIRT Core Team through <a href="https://users.ugent.be/~mbaes/Home.html">Prof. dr. Maarten Baes</a> at the
-Astronomical Observatory, Ghent University, Belgium.
+For usage questions, bug reports, and feature requests, please post an issue on GitHub (see \ref ContributingIssues), so
+that other users can benefit from the answer as well.
+
+For any other matter, for example to join the SKIRT Contributor Team or to propose a cooperation, contact the SKIRT Core
+Team through <a href="https://users.ugent.be/~mbaes/Home.html">Prof. dr. Maarten Baes</a> at the Astronomical
+Observatory, Ghent University, Belgium.
 
 */

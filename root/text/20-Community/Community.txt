@@ -11,11 +11,10 @@ also be viewed as a table sorted in various ways.
 - \ref Citing "": how to mention the version you used and which papers to cite.
 
 - \ref Benchmarks "": the SKIRT results for relevant published benchmark problems in domains including dust extinction
-and emission, polarization by dust grains, resonant Lyman-alpha scattering, and electronic level populations for
-rotational transitions.
+and emission, polarization by dust grains, Lyman-alpha line transfer, molecular line transfer, and X-ray processes.
 
-- \ref Contributing "": information on how to submit questions or problem reports and on how to contribute to the SKIRT
-project by developing new features.
+- \ref Contributing "": how to ask questions, report problems, and contribute to the SKIRT project, for example by
+improving the documentation or by developing new features.
 
 - \ref LegalInfo "": the legal terms of use for the software and documentation in the SKIRT project.
 

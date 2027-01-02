@@ -17,12 +17,19 @@ first line of the log file of each simulation, for example:
 In this case, write "SKIRT version 10.1.0". A version such as <tt>v10.1.0-5-gabc1234</tt> includes changes that were
 made after the release. In that case, also mention the git commit hash, which is the part after the letter \c g.
 
+If you used PTS to obtain your results, mention its version as well. PTS does not write a log file; see
+\ref InstallOldVersionFind for how to find its version.
+
 \section CitingPapers Cite the papers
 
-- The code itself: <a href="https://ui.adsabs.harvard.edu/abs/2020A&C....3100381C">Camps and Baes (2020)</a>.
-- The features that you use: many of these are described in one of the technical papers listed in \ref
-  PublicationsGallery "Publications". The documentation of a class often mentions the paper as well.
+<b>The code itself.</b> Cite [Camps and Baes (2020)](https://ui.adsabs.harvard.edu/abs/2020A%26C....3100381C).
+This paper presents SKIRT 9, and most of it also applies to SKIRT 10. A paper on SKIRT 10 is in preparation.
 
-\note This page is under construction. The paper on SKIRT 10 will be added.
+<b>The features that you use.</b> Many features are described in one of the technical papers listed in \ref
+PublicationsGallery "Publications". If a feature is important for your results, also cite the corresponding paper.
+
+<b>The built-in data that you use.</b> SKIRT includes data provided by many other authors, such as libraries of stellar
+spectra and the properties of dust grains and gases. The documentation of the corresponding class mentions the source of
+the data (see \ref Reference). Please cite these publications as well.
 
 */
