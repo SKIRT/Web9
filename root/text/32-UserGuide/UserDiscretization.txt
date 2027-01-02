@@ -50,7 +50,7 @@ single model or several dozens of models.
 Alternatively, your study may focus on quantities derived from these simulation results.
 
 - Choose an appropriate metric for comparing two versions of an observable. This is trivial for scalar values
-such as a colour but somewhat more tricky for observables with many values such as spectra or images. For example, use
+such as a color but somewhat more tricky for observables with many values such as spectra or images. For example, use
 the maximum difference, the 90 percentile difference, a mean square root difference, or any other metric that makes
 sense in your case. You may end up with multiple metrics to cover all relevant observables in your study.
 

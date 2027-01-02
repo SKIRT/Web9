@@ -38,7 +38,7 @@ May 11, 2020 | 247b3fb | Remove the carbon emission lines from the MappingsSEDFa
 Jun 10, 2020 | efcaaee | Add Lyman-alpha photon cycle and import capabilities
 Jun 17, 2020 | 2fb8543 | Add HEALPixSkyInstrument
 Jul 16, 2020 | 58c16ec | Repeat warnings and non-fatal errors at the end of the simulation log
-Jul 29, 2020 | 9db9d51 | Add polarised secondary emission for aligned dust grains
+Jul 29, 2020 | 9db9d51 | Add polarized secondary emission for aligned dust grains
 Aug  4, 2020 | b1ccc21 | Add snapshot import from list of cuboidal cells (as alternative for AMR)
 Aug 20, 2020 | 3503470 | Allow assigning a user-provided %SED to each individual imported source
 Nov  2, 2020 | 086772b | Substantial update to make material mix and medium state code more generic

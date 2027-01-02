@@ -106,7 +106,7 @@ level of the user. For this tutorial, select the \em Basic level.
 \endverbatim
 
 As discussed in a previous tutorial (see \ref TutorialBasicsMonoUni), SKIRT offers several options for the
-output units. In this tutorial, you will be modelling an AGN, so select extragalactic units (the default option). In
+output units. In this tutorial, you will be modeling an AGN, so select extragalactic units (the default option). In
 the X-ray range, you want to use photon energies in keV as the spectral variable, and photon counts per energy as the
 flux output style. The spatially integrated flux densities in output SEDs will then be expressed in standard X-ray
 units (\f$\mathrm{counts}\,\mathrm{s}^{-1}\,\mathrm{cm}^{-2}\,\mathrm{keV}^{-1}\f$).
@@ -168,7 +168,7 @@ shortest wavelength of 500 keV, and a longest wavelength of 0.3 keV.
  ? Enter the position of the point source, z component ]-∞ pc,∞ pc[ (0 pc):
 \endverbatim
 
-The source of primary X-ray photons (i.e. the X-ray corona of the AGN) can be modelled as a point source at the origin
+The source of primary X-ray photons (i.e. the X-ray corona of the AGN) can be modeled as a point source at the origin
 (the default position coordinate values).
 
 \verbatim
@@ -200,7 +200,7 @@ downloaded earlier.
 \endverbatim
 
 The X-ray luminosity of AGN is commonly expressed through the integrated luminosity in the 2 to 10 keV range. Select
-the option to normalise the %SED through the integrated luminosity for a given wavelength range, choose a custom
+the option to normalize the %SED through the integrated luminosity for a given wavelength range, choose a custom
 wavelength range, and specify the shortest (10 keV) and longest (2 keV) wavelengths. Finally,  provide a
 typical AGN luminosity of \f$4\times10^{42}~\mathrm{erg}\,\mathrm{s}^{-1}\f$.
 
@@ -273,7 +273,7 @@ by cold neutral gas (H to Zn), and requires no further configuration at experien
 experience levels, you can configure custom gas mixes by specifying the abundance of each element, or choose to
 approximate bound-electron scattering by free-electron scattering. For more information on configuring this material
 type, see the XRayAtomicGasMix class documentation. In any case, keep in mind that this medium represents cold neutral
-gas, and that it should not be used to model highly ionised transfer media.
+gas, and that it should not be used to model highly ionized transfer media.
 
 \verbatim
    Possible choices for the type of normalization for the amount of material:
@@ -519,7 +519,7 @@ using cuboidal cells lined up with the Cartesian coordinate axes. These cells do
 radiative transfer results because their medium density is orders of magnitude lower than the relevant torus densities.
 The figure also shows how the denser clumps are nicely resolved with smaller grid cells.
 
-You can also visualise this effect in the grid using PTS, using the information produced by the third probe configured
+You can also visualize this effect in the grid using PTS, using the information produced by the third probe configured
 for your simulation:
 
 \verbatim
@@ -682,7 +682,7 @@ called "minimum weight reduction", which regulates an aspect of the Monte Carlo 
 number of photon packets launched in the simulation.
 
 A transfer medium in SKIRT usually implements both absorption and scattering interactions with photon packets. For the
-XRayAtomicGasMix medium considered here, florescence is implemented as scattering: the photon packet, with reduced
+XRayAtomicGasMix medium considered here, fluorescence is implemented as scattering: the photon packet, with reduced
 luminosity and new wavelength, is relaunched from the interaction location in a random direction. Thus, as SKIRT traces
 a photon packet through the medium, the packet looses luminosity at each interaction until it becomes sufficiently
 insignificant to be terminated. By default, a photon packet is terminated when its luminosity is four orders of

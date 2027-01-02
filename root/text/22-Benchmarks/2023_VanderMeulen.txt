@@ -49,7 +49,7 @@ hydrogen column density of the torus is varied between \f$10^{22}\f$ and \f$10^{
 
 The results are found to be in excellent agreement over the entire simulation domain, for both sightlines and all
 considered column densities. The noise levels in the SKIRT results are significantly lower, in part because of the
-generic optimisation mechanisms implemented in SKIRT. Furthermore, the simulated SKIRT spectra have a much higher
+generic optimization mechanisms implemented in SKIRT. Furthermore, the simulated SKIRT spectra have a much higher
 spectral resolution, producing narrower fluorescent lines and smoother reflection continua.
 
 \subsection VanderMeulenResultsZoom Zoom on narrow spectral range

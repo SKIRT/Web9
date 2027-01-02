@@ -223,11 +223,11 @@ outward so that within the shell the local outflow speed ramps up from about 22%
 at the inner edge to 100% of it at the outer edge. This nominal velocity is varied over 100, 500, 1000 and 2000 km/s in
 separate simulations.
 
-Because the source sits at the shell's centre, every photon's pre-scattering direction is exactly radial, i.e.
+Because the source sits at the shell's center, every photon's pre-scattering direction is exactly radial, i.e.
 co-moving with the local outflow at the point where it scatters. This means that the first scattering event can never
 blueshift the photon, which is why every curve in the figure above lies entirely redward of the source's rest
 wavelength. Larger outflow speeds correspondingly broaden the profile further to the red, while the peak flux near line
-centre drops (the same total luminosity gets redistributed over a wider band).
+center drops (the same total luminosity gets redistributed over a wider band).
 
 The markers on each curve indicate three reference wavelengths, chosen where the flux has fallen 1, 2 and 3 dex below
 its peak value. These probe progressively deeper into each curve's noisy tail, where ordinary Monte Carlo sampling
@@ -275,7 +275,7 @@ compare PLS switched off against PLS with bias 0.5 (the default), at photon pack
 An X-ray spectrum like this one is not a single smooth feature the way the kinematics test above was: the
 scientifically interesting part of the reprocessed signal consists of several very narrow fluorescence lines sitting on
 top of a smooth continuum. To capture both aspects, we evaluate the FOM at five reference points in the energy range
-below 1 keV: two in the line-free continuum, and the centres of the three most prominent fluorescence lines in this
+below 1 keV: two in the line-free continuum, and the centers of the three most prominent fluorescence lines in this
 range, which turn out to be the Kα lines of nitrogen, oxygen, and neon.
 
 We could not use similar reference points above 1 keV. SKIRT's recorded noise statistics are based on the total

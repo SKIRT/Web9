@@ -190,7 +190,7 @@ be invoked by passing the '-e' command line option to the SKIRT executable.
 skirt -e example.ski
 \endverbatim
 
-The behaviour of the other command-line arguments is unchanged when using the emulation option. Multiprocessing is also
+The behavior of the other command-line arguments is unchanged when using the emulation option. Multiprocessing is also
 supported (see \ref UserParallelProcesses). To invoke emulation mode with multiple processes, use, for example:
 
 \verbatim

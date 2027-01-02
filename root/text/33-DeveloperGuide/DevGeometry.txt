@@ -64,7 +64,7 @@ The density \f$\rho(R,z)\f$ is then easily calculated using its original definit
 
 We also need to calculate the edge-on and face-on surface densities \f$\Sigma_R\f$ and \f$\Sigma_Z\f$.
 The documentation for the AxGeometry::SigmaR() function defines the edge-on or radial surface density
-as the integration of the density along a line in the equatorial plane starting at the centre of the coordinate
+as the integration of the density along a line in the equatorial plane starting at the center of the coordinate
 system, \f[ \Sigma_R = \int_0^\infty \rho(R,0)\,{\text{d}}R. \f]
 The documentation for the Geometry::SigmaZ() function defines the face-on or Z-axis surface density
 as the integration of the density along the entire Z-axis,

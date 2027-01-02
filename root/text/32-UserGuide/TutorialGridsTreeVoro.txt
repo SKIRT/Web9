@@ -81,7 +81,7 @@ experience level of the user. For this tutorial, select the \em Basic level.
 \endverbatim
 
 As discussed in a previous tutorial (see \ref TutorialBasicsMonoUni), SKIRT offers several output unit options. For the
-current tutorial, you will be modelling a galaxy, so select extragalactic units with the wavelength output style for
+current tutorial, you will be modeling a galaxy, so select extragalactic units with the wavelength output style for
 the spectral variable and the per unit of frequency style for fluxes (the default options).
 
 \subsection TutorialGridsSpiralSim Simulation mode

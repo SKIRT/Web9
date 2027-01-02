@@ -78,7 +78,7 @@ section.
 Some astrophysical systems contain a body of dust with a high optical depth even at longer wavelengths. Examples
 include circumnuclear disks of active galactic nuclei, planetary disks, and compact galaxies at higher redshifts. In
 those systems, the dust population may absorb a non-negligible portion of its own thermal emission, affecting its
-internal energy state, in turn affecting the thermal emission spectrum. Modelling this process requires iterations to
+internal energy state, in turn affecting the thermal emission spectrum. Modeling this process requires iterations to
 self-consistently calculate these interdependent quantities.
 
 This iterative approach can be easily enabled for any SKIRT model that includes a dust medium and thermal dust emission

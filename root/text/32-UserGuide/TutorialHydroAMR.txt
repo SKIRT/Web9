@@ -85,7 +85,7 @@ Thus, you need to select the \em Regular level.
 \endverbatim
 
 As discussed in a previous tutorial (see \ref TutorialBasicsMonoUni), SKIRT offers several output unit options. For the
-current tutorial, you will be modelling a molecular cloud, so it is most convenient to use stellar units. You can still
+current tutorial, you will be modeling a molecular cloud, so it is most convenient to use stellar units. You can still
 use any of the supported units to enter parameter values, which will be handy to avoid manual unit conversions in a few
 places. Thus, select stellar units with the wavelength output style for the spectral variable and per-frequency output
 style for fluxes, expressing integrated flux density in Jy and surface brightness in MJy/sr.

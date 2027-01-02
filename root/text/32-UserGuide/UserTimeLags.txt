@@ -22,7 +22,7 @@ studies will include a single point source placed at the model origin. However, 
 spatially distributed sources, all sources are assumed to simultaneously emit a pulse, whether this is physically
 meaningful or not.
 
-Photon arrival time lags are determined by tracking the distance travelled by each photon packet. The origin of the
+Photon arrival time lags are determined by tracking the distance traveled by each photon packet. The origin of the
 arrival time is defined as the time at which a photon packet emitted at the spatial origin arrives at the observer
 directly. The time lag will be positive for photon packets that take a detour, for example, through scattering
 interactions. The time lag will be negative for sources closer to the observer than the spatial origin.
@@ -72,14 +72,14 @@ systems under study.
 
 However, care must be taken when extending the approach to processes in which energy exchange is not local in time. A
 clear example is absorption and re-emission by dust grains. This process involves energy storage and re-emission over a
-finite timescale that depends on grain properties and local conditions. A similar caveat may apply to photoionised
+finite timescale that depends on grain properties and local conditions. A similar caveat may apply to photoionized
 plasmas, where recombination emission and line emission processes can introduce additional timescales. In such cases,
-the present implementation would not capture the full time-delay behaviour, and a more general treatment including
+the present implementation would not capture the full time-delay behavior, and a more general treatment including
 process-dependent delay times would be required. To help avoid these issues, the current time lag mechanism is disabled
 for simulation modes that include secondary emission, i.e. it requires an "extinction-only" mode.
 
 On the other hand, the time lag mechanism is fully compatible with SKIRT's implementation of kinematics (Doppler
-shifts) and with its treatment of polarisation.
+shifts) and with its treatment of polarization.
 
 \subsection UserTimeLagsLimitationsB Relativistic effects
 

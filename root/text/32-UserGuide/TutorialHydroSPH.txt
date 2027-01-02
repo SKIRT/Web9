@@ -91,7 +91,7 @@ experience level of the user. For this tutorial, select the \em Basic level.
 \endverbatim
 
 As discussed in a previous tutorial (see \ref TutorialBasicsMonoUni), SKIRT offers several output unit options. For the
-current tutorial, you will be modelling a galaxy, so select extragalactic units with the wavelength output style for
+current tutorial, you will be modeling a galaxy, so select extragalactic units with the wavelength output style for
 the spectral variable and per-frequency output style for fluxes (the default options). The output files will express
 integrated flux density in Jy and surface brightness in MJy/sr.
 

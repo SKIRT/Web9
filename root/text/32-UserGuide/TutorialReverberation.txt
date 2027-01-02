@@ -67,7 +67,7 @@ level of the user. For this tutorial, select the \em Regular level.
 \endverbatim
 
 As discussed in a previous tutorial (see \ref TutorialBasicsMonoUni), SKIRT offers several options for the
-output units. In this tutorial, you will be modelling an AGN, so select extragalactic units (the default option). In
+output units. In this tutorial, you will be modeling an AGN, so select extragalactic units (the default option). In
 the X-ray range, you want to use photon energies in keV as the spectral variable, and photon counts per energy as the
 flux output style.
 
@@ -138,7 +138,7 @@ enter 1.9 keV to avoid any discontinuities at 2 keV.
  ? Enter the position of the point source, z component ]-∞ pc,∞ pc[ (0 pc):
 \endverbatim
 
-The source of primary X-ray photons (i.e. the X-ray corona of the AGN) can be modelled as a point source at the origin
+The source of primary X-ray photons (i.e. the X-ray corona of the AGN) can be modeled as a point source at the origin
 (the default position coordinate values).
 
 \verbatim
@@ -204,7 +204,7 @@ specific luminosity of 1 at 1.9 keV, the corresponding value at 50 keV is \f$(50
  ? Enter the integrated luminosity for the given wavelength range ]0 erg/s,∞ erg/s[: 5e41 erg/s
 \endverbatim
 
-Select the option to normalise the source spectrum through the integrated luminosity for a given wavelength range,
+Select the option to normalize the source spectrum through the integrated luminosity for a given wavelength range,
 choose a custom wavelength range, and specify the shortest (12 keV) and longest (2 keV) wavelengths. Finally, provide
 an AGN luminosity of \f$5\times 10^{41}~\mathrm{erg}\,\mathrm{s}^{-1}\f$.
 

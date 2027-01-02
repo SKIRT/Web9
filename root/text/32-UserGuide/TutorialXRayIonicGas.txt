@@ -566,7 +566,7 @@ for ax, name, title in [
         ax.step(energy, flux, where="mid", label=rf"${inc}^\circ$")
 
     for energy0, label in lines[name]:
-        ax.axvline(energy0, color="grey", linestyle="--", linewidth=0.9, zorder=0)
+        ax.axvline(energy0, color="gray", linestyle="--", linewidth=0.9, zorder=0)
         ax.text(energy0+0.003, 0.92, label, transform=ax.get_xaxis_transform(), ha="center", va="bottom", color="dimgray")
     ax.set(title=title, xlabel="Energy (keV)", ylabel=r"Flux (counts cm$^{-2}$ s$^{-1}$ keV$^{-1}$)")
 

@@ -142,7 +142,7 @@ galaxy in four selected bands from UV to submm wavelengths.
 |--------------------------------------|
 | ![ ](UserStatisticsGalaxyFrames.png) |
 
-The synthetic surface brightness maps in the top row use a logarithmic colour scale; the transition between red and
+The synthetic surface brightness maps in the top row use a logarithmic color scale; the transition between red and
 blue marks 1/100 of the maximum surface brightness. Each of the underlying data frames has \f$1728^2\f$
 \f$50\times50\f$ pc pixels, corresponding to the 86 kpc field of view. The second row (\f$b=1\f$) shows the
 corresponding \f$R\f$ value for each of these pixels indicating reliable (\f$R<0.1\f$, green), questionable (\f$0.1 < R
