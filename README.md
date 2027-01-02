@@ -1,28 +1,37 @@
-The SKIRT project -- advanced radiative transfer in dusty systems
---------------------------------------------
+The SKIRT project -- advanced radiative transfer
+------------------------------------------------
 © Astronomical Observatory, Ghent University
 
-Welcome to the SKIRT project version 9 web site repository. For more
-information on the SKIRT project as a whole and on the contents of this
-repository specifically, please visit the
-[SKIRT project web site](https://www.skirt.ugent.be).
+SKIRT is a Monte Carlo radiative transfer code that predicts what astrophysical
+systems look like. This repository contains the source text and the images for
+the [SKIRT project web site](https://www.skirt.ugent.be), including the
+installation, user, and developer guides, and the scripts that build the site.
 
-The code and documentation in the SKIRT project is open source and freely
-available to the worldwide scientific community (see the file LICENSE.txt in
-this repository and the "Legal" section of the SKIRT project web site). We
-invite you to use the SKIRT code or other portions of this project in your
-work. If you do so, we kindly ask that you cite some of the relevant papers
-listed in the "Publications" section of the SKIRT project web site.
+The reference documentation on the web site is not part of this repository. It
+is generated from the source code in the SKIRT and PTS repositories.
 
-We also explicitly welcome your contributions to the project. A contribution
-can take many forms: asking a question, reporting a bug, suggesting a new
-feature, correcting or improving the documentation, writing a tutorial, fixing
-a bug, implementing a new class or a new module, and so on. Information on how
-to contribute can be found in the "Contributing" section of the SKIRT project
-web site.
+To verify changes to the text, run the `makeHTML.sh` script, which builds the
+pages in this repository. This requires Doxygen and LaTeX. For more information,
+see [Generating the SKIRT project
+documentation](https://www.skirt.ugent.be/root/_dev_docs.html).
 
-While we encourage interaction through the online mechanisms provided alongside
-this GitHub repository, you can also find our direct contact information in the
-"Contact" section of the SKIRT project web site.
+### License
 
-The core SKIRT team.
+The code and documentation in the SKIRT project are open source and are freely
+available under the terms of the GNU Affero General Public License version 3
+(see the file LICENSE.txt in this repository). If you use portions of this
+project in your work, we kindly ask that you cite the relevant papers, as
+described in [Citing SKIRT](https://www.skirt.ugent.be/root/_citing.html).
+
+### Questions and contributions
+
+To report an error in the documentation or to suggest an improvement, please
+post an issue in this repository. For questions about using SKIRT or PTS, post
+an issue in the corresponding repository. For any other matter, see
+[Contact](https://www.skirt.ugent.be/root/_contact.html).
+
+We welcome your contributions to the project, such as correcting or improving
+the documentation, or writing a tutorial. For more information, see
+[Contributing](https://www.skirt.ugent.be/root/_contributing.html).
+
+The SKIRT Core Team
