@@ -2,21 +2,132 @@
 
 \page NewImport Importing quantities and columns
 
-SKIRT 10 handles all quantities imported for a medium in the same way:
+SKIRT 10 handles all quantities imported for a medium in the same way, and it can recognize the columns in an import
+file by their names. This page describes what has changed since SKIRT 9. For more information on importing, see \ref
+UserImportSnap and \ref UserImportColOrder. To adjust your existing files, see \ref NewUpgrade.
 
-- <b>Uniform import.</b> The material mix determines which quantities are imported, including the temperature and the
-  metallicity. There are no longer separate options for these quantities.
-- <b>Columns recognized by name.</b> If the header of an import file names its columns, SKIRT finds the columns it needs
-  regardless of their order. The log file lists the expected names, and the columns that are ignored.
-- <b>Better averages.</b> Where smoothed particles overlap, most quantities are averaged, weighted by the contribution
-  of each particle to the density.
-- <b>Material mix families.</b> An imported medium has a single property for configuring its material, which accepts
-  either a material mix or a family of material mixes.
-- <b>Named variables.</b> The quantities stored for each cell have a name, which can be used in probes and in criteria
-  for grid refinement (see \ref UserRefinement).
+- \ref NewImportMix
+- \ref NewImportOrder
+- \ref NewImportNames
+- \ref NewImportAverage
+- \ref NewImportVariables
 
-For more information on importing, see \ref UserImportSnap and \ref UserImportColOrder.
 
-\note This page is under construction.
+\section NewImportMix The material mix determines what is imported
+
+In SKIRT 9, separate options determined whether to import a metallicity and a temperature, regardless of whether the
+material mix needed them. In SKIRT 10, the material mix configured for the medium determines which quantities are
+imported. There is nothing else to configure, and the import file must provide all of these quantities:
+
+| Material mix or family | Imported quantities
+|------------------------|--------------------
+| ElectronMix | \c temperature, if the mix includes thermal dispersion
+| LyaNeutralHydrogenGasMix, SpinFlipAbsorptionMix | \c temperature
+| SpinFlipHydrogenGasMix | \c metallicity, \c temperature, <tt>neutral hydrogen mass surface density</tt>
+| NonLTELineGasMix | \c temperature, the number density of each collisional partner, <tt>turbulence velocity</tt>
+| DiffuseIonizedGasMix | \c metallicity, \c temperature (if it is not tabulated), nine element abundances (optional)
+| FragmentDustMixDecorator | the weight of each fragment of the dust mix
+| SelectDustMixFamily | <tt>dustmix index</tt>
+| XRayIonicGasMixFamily | \c temperature, the abundance of each ion
+| AbsorptionOnlyMaterialMixDecorator | the quantities for the decorated material mix
+| Any other material mix | none
+
+The same property configures either a material mix or a <b>material mix family</b>. With a family, the material
+properties can differ from one particle or cell to another, based on the imported quantities.
+
+An import file for a dust medium now provides the actual mass or density of the dust. SKIRT no longer derives it from a
+gas mass, a metallicity, and a maximum temperature. To prepare the dust mass from the gas in a snapshot, use the PTS
+command \c convert_import_file, or your own script.
+
+
+\section NewImportOrder Order of the columns
+
+The columns in an import file for a medium have the following order:
+
+-# the position and size of the particle, or the position or borders of the cell;
+-# the mass or density (one or two columns);
+-# the velocity (three columns), if \c importVelocity is enabled;
+-# the magnetic field (three columns), if \c importMagneticField is enabled;
+-# the quantities needed by the material mix.
+
+You don't need to remember this order. SKIRT lists the expected columns in the log file, and it can find them by name.
+
+
+\section NewImportNames Columns recognized by name
+
+If the header of an import file names all columns that SKIRT expects, the columns can be in any order, and the file can
+contain additional columns. For example, consider the following header in an import file for a particle medium with a
+velocity and a temperature:
+
+\verbatim
+# column 1: x (pc)
+# column 2: y (pc)
+# column 3: z (pc)
+# column 4: h (pc)
+# column 5: Mass (Msun)
+# column 6: T (K)
+# column 7: Velocity_X (km/s)
+# column 8: velocity-y (km/s)
+# column 9: vz (km/s)
+# column 10: metallicity (1)
+\endverbatim
+
+The log file shows the name expected by SKIRT and the corresponding column in the file, and it lists the columns that
+are ignored:
+
+\verbatim
+Matching the columns by name
+Column 1: position x <-- x (pc)
+Column 2: position y <-- y (pc)
+Column 3: position z <-- z (pc)
+Column 4: size h <-- h (pc)
+Column 5: mass <-- Mass (Msun)
+Column 6: velocity x <-- column 7: Velocity_X (km/s)
+Column 7: velocity y <-- column 8: velocity-y (km/s)
+Column 8: velocity z <-- column 9: vz (km/s)
+Column 9: temperature <-- column 6: T (K)
+Ignored column 10: metallicity (1)
+\endverbatim
+
+SKIRT recognizes the following names:
+
+- The exact name shown in the log file, such as <tt>velocity x</tt>.
+- The same name with other uppercase or lowercase letters, or with underscores or hyphens instead of spaces.
+- The short names \c x, \c y, \c z for a position, \c h for the size of a particle, \c vx, \c vy, \c vz for a velocity,
+  \c Bx, \c By, \c Bz for a magnetic field, \c T for a temperature, and \c Z for a metallicity.
+
+If one or more names are missing, SKIRT reads the columns in the order of the file. To avoid mistakes, it reports a
+fatal error if a column name shows that this order is wrong. If the header does not describe the columns at all, SKIRT
+logs a warning, because it cannot verify the order and the units.
+
+Columns are recognized by name in all of your text files with columns, including tabulated spectra and lists of
+positions. For imported sources and media, you can still specify the columns yourself through the \c useColumns
+property, for example if the file uses other names.
+
+
+\section NewImportAverage Better averages for overlapping particles
+
+In a medium imported from smoothed particles, several particles often overlap. SKIRT determines the quantities at a
+given position as follows:
+
+- The average of most quantities, such as velocity, magnetic field, temperature, and abundances, is weighted by the
+  contribution of each particle to the density at that position. In SKIRT 9, large particles had too much weight, and
+  some quantities were simply copied from a single particle.
+- The dust mix index for the SelectDustMixFamily cannot be averaged. It is taken from the particle that contributes most
+  to the density.
+
+If SKIRT determines these quantities at several positions in each cell (see the SamplingOptions class), the result for
+the cell is an average weighted by density.
+
+
+\section NewImportVariables Variables with a name
+
+Each quantity that a material mix stores for a spatial cell now has a short name, such as \c T for the temperature, \c Z
+for the metallicity, or \c x_HI for the neutral fraction of hydrogen. You can use these names to:
+
+- select the variables written by a CustomStateProbe, for example <tt>variables="T,x_HI"</tt>;
+- specify where the spatial grid must be refined during the simulation (see \ref UserRefinement).
+
+For the names of the variables, see the documentation of each material mix.
 
 */

@@ -206,6 +206,7 @@ To get started with contributing to one of the SKIRT project repositories:
 To initiate a pull request:
  - Make the desired changes, commit them, and push them to your personal fork.
  - Test your changes, and repeat the previous line as many times as needed.
+ - Make sure that your code follows the guidelines in \ref DevCoding.
  - On the GitHub web site, create a pull request from your fork.
  - Wait for feedback from the SKIRT Core Team.
 

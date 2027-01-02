@@ -2,18 +2,96 @@
 
 \page NewTreeGrids Tree-based spatial grids
 
-The octree and binary tree spatial grids have been redesigned:
+The octree and binary tree spatial grids have been redesigned. In SKIRT 10, you can combine any number of criteria for
+subdividing cells, there are several new criteria, and the grids are faster and smaller. This page describes what has
+changed since SKIRT 9. For an overview of all spatial grids, see \ref UserSpatialGrids. For a comparison of their
+accuracy and speed, see \ref UserGridStudy.
 
-- <b>Combined policies.</b> A tree grid can use several policies for subdividing cells at the same time, for example a
-  limit on the mass fraction in the complete model and a limit on the optical depth in a central region.
-- <b>New policies.</b> Cells can also be subdivided according to an imported field, an imported grid, or a list of
-  regions that must be resolved.
-- <b>Performance.</b> Photon packets cross a tree grid 2 to 3 times faster, and the grid takes half the memory or less.
-  As a result, simulations with only extinction by dust run about 2 times faster.
-- <b>Dynamic refinement.</b> Tree-based grids can be refined further during the simulation; see \ref UserRefinement.
+- \ref NewTreeGridsPolicies
+- \ref NewTreeGridsList
+- \ref NewTreeGridsSpeed
 
-For an overview of all spatial grids, see \ref UserSpatialGrids.
 
-\note This page is under construction.
+\section NewTreeGridsPolicies Combining policies
+
+There are two tree-based grids:
+
+- The OctTreeSpatialGrid divides a cell into eight parts. This is the default for a three-dimensional model.
+- The BinTreeSpatialGrid divides a cell into two parts, along each of the coordinate axes in turn. It often needs fewer
+  cells for the same resolution.
+
+Each of these grids has a list of <b>policies</b>. A policy represents a single criterion for subdividing cells. SKIRT
+subdivides a cell as soon as one of the policies asks for it. The minimum and maximum subdivision levels apply to the
+grid as a whole. SKIRT always subdivides the cells up to the minimum level, and never beyond the maximum level.
+
+For example, the following grid limits the fraction of the dust mass in each cell, and also limits the optical depth of
+the cells in a box around the center:
+
+\verbatim
+<OctTreeSpatialGrid minX="-20 kpc" maxX="20 kpc" minY="-20 kpc" maxY="20 kpc" minZ="-20 kpc" maxZ="20 kpc"
+                    minLevel="3" maxLevel="10">
+    <policies type="TreePolicy">
+        <DensityTreePolicy materialType="Dust" maxFraction="1e-5"/>
+        <BoxTreePolicy minX="-2 kpc" maxX="2 kpc" minY="-2 kpc" maxY="2 kpc" minZ="-1 kpc" maxZ="1 kpc">
+            <policy type="TreePolicy">
+                <OpticalDepthTreePolicy materialType="Dust" maxOpticalDepth="0.5" wavelength="0.55 micron"/>
+            </policy>
+        </BoxTreePolicy>
+    </policies>
+</OctTreeSpatialGrid>
+\endverbatim
+
+To use different criteria in several regions, add a BoxTreePolicy for each region.
+
+In simulations with iterations, SKIRT can also subdivide cells based on the results calculated so far. See \ref
+UserRefinement for this <b>dynamic refinement</b>.
+
+
+\section NewTreeGridsList Available policies
+
+The following policies are based on the distribution of the medium. The first three apply to a given type of material,
+i.e. dust, electrons, or gas:
+
+| Policy | Subdivides a cell if | New in SKIRT 10
+|--------|----------------------|----------------
+| DensityTreePolicy | it contains more than a given fraction of the material | No
+| OpticalDepthTreePolicy | its optical depth at a given wavelength exceeds a given value | For gas, electrons, or all media
+| DispersionTreePolicy | the density inside the cell varies by more than a given fraction | For gas and electrons
+| GasThermalEnergyTreePolicy | it contains more than a given fraction of the thermal energy of the gas | Yes
+
+These policies follow the structure of an imported medium, or of a separate input file:
+
+| Policy | Subdivides a cell if | New in SKIRT 10
+|--------|----------------------|----------------
+| SiteListTreePolicy | it contains more than one particle, cell, or position | For a separate file
+| AdaptiveMeshTreePolicy | it is larger than the cells of an adaptive mesh | Yes
+| CellTreePolicy | it is larger than the cells in a list of cuboidal cells | Yes
+
+The remaining policies use a separate input file, or limit another policy to a region:
+
+| Policy | Subdivides a cell if | New in SKIRT 10
+|--------|----------------------|----------------
+| ParticleFieldTreePolicy | it contains more than a given fraction of a field represented by particles | Yes
+| ResolvedSpheresTreePolicy | it is too large to resolve one of the spheres in a list | Yes
+| TopologyTreePolicy | it was subdivided in a grid saved by an earlier simulation | In combination with other policies
+| BoxTreePolicy | it overlaps a given box, and another policy asks for it | For any other policy
+
+Some examples:
+
+- To use the same grid in several simulations, save it with a TreeSpatialGridTopologyProbe and load it with a
+  TopologyTreePolicy. You can also list additional policies to refine the saved grid. The minimum level of the new grid
+  should be zero, and its maximum level at least that of the saved grid.
+- To resolve small objects in a large model, such as individual clouds or the surroundings of a star, list them in the
+  input file for a ResolvedSpheresTreePolicy.
+- To increase the resolution in a region with little mass, place a few artificial particles in this region in the input
+  file for a ParticleFieldTreePolicy.
+
+
+\section NewTreeGridsSpeed Performance
+
+- Photon packets cross a tree grid 2 to 3 times faster than in SKIRT 9. As a result, simulations with only extinction by
+  dust run about 2 times faster. The improvement is smaller for simulations that spend most of their time on other
+  calculations.
+- The grid itself takes half the memory or less.
 
 */

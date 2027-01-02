@@ -5,6 +5,14 @@
 This page describes how to move from SKIRT 9 to SKIRT 10. If you prefer to finish an ongoing project with the version
 that you started with, see \ref InstallOldVersion.
 
+- \ref NewUpgradeInstall
+- \ref NewUpgradeFiles
+- \ref NewUpgradeChanges
+- \ref NewUpgradeManual
+- \ref NewUpgradeInput
+- \ref NewUpgradeResults
+- \ref NewUpgradeCode
+
 
 \section NewUpgradeInstall Install SKIRT 10 and PTS 10
 
@@ -15,58 +23,161 @@ files.
 
 \section NewUpgradeFiles Upgrade your files
 
-To upgrade the \em ski files in the current directory, enter the following command. For more information, see \ref
-UserUpgradeSki.
+To upgrade the \em ski files in the current directory, enter the following command. It accepts \em ski files from any
+SKIRT 9 version, and keeps a backup copy of each file that it changes. For more information, see \ref UserUpgradeSki.
 
-    pts upgrade_ski .
+\verbatim
+pts upgrade_ski .
+\endverbatim
 
 Read the messages logged by this command carefully. It reports each change that you have to make by hand, and each
 import file that must be converted, with the \c convert_import_file command that performs the conversion.
 
 
-\section NewUpgradeChanges What has changed
+\section NewUpgradeChanges Changes to ski files
 
 The following changes affect existing \em ski files:
 
-| Change | Upgraded automatically?
+| Change | Upgraded by PTS?
 |--------|------------------------
-| The \c FullInstrument is replaced by an SEDInstrument and a FrameInstrument | Yes
+| The \c FullInstrument is replaced by an SEDInstrument and a FrameInstrument with the same name and line of sight | Yes
 | Tree-based spatial grids are reorganized (see \ref NewTreeGrids) | Yes, except in a few special cases
 | The default instrument wavelength grid moves to the wavelength grid pool (see \ref NewWavelengthPool) | Yes
 | The Lyman-alpha options are renamed, because they now apply to all resonant scattering | Yes
 | The import options for temperature and metallicity are removed (see \ref NewImport) | Yes, except import files
+| An imported medium has a single property for its material mix or material mix family (see \ref NewImport) | Yes
 | The convergence criteria for dust self-heating are replaced (see \ref UserSelfHeating) | Yes, using the default values
 | A CustomStateProbe selects variables by name or by their new index | In most cases
 | Dynamic state recipes limit the fraction, not the number, of cells that did not converge | If the number is zero
+| Several options of the DiffuseIonizedGasMix are replaced or removed | Yes, except values that are no longer supported
 | The \c abundancies property of the XRayAtomicGasMix is now called \c abundances | Yes
 
-Other changes concern your input files and the command line:
+Replacing a \c FullInstrument does not slow down the simulation. SKIRT 10 automatically combines the calculations for
+all instruments with the same line of sight, regardless of their order.
 
-- Columns in an import file or another column text file are matched by name if the file header names all of them. Most
-  existing files are read as before.
-- Wavelengths and grain sizes must be listed in increasing or decreasing order. SKIRT now verifies this.
-- An import file for a dust medium with a metallicity or temperature column must be converted, and other import files
-  with such a column in some cases.
-- The \c .scol file format is no longer supported. Use the PTS command \c convert_to_hdf5 to convert these files.
-- The command line option \c -d is removed.
+
+\section NewUpgradeManual Changes that need your attention
+
+Most \em ski files don't contain any of the items listed here. If yours does, check the following:
+
+- <b>Nested density policy.</b> In SKIRT 9, the \c NestedDensityTreePolicy had its own range of subdivision levels. In
+  SKIRT 10, a single range applies to the complete tree grid. The upgrade selects the largest of the maximum levels,
+  which may produce more cells outside the nested box.
+- <b>Binary tree loaded from file.</b> The \c FileTreeSpatialGrid becomes an OctTreeSpatialGrid. If the file describes a
+  binary tree, SKIRT reports an error. In that case, replace the OctTreeSpatialGrid by a BinTreeSpatialGrid.
+- <b>Custom state probe.</b> The temperature and metallicity of a gas mix are now the first variables selected by a
+  CustomStateProbe. The upgrade adjusts the indices in the \em ski file. However, a probe that selects all variables
+  outputs one or two additional columns at the start, so that you may have to adjust your own scripts. If the
+  simulation has several media for which the indices change in a different way, replace the \c indices property by the
+  \c variables property, preferably listing the variables by name (see \ref NewImportVariables).
+- <b>Dynamic state recipes.</b> If a recipe allows a nonzero number of cells to not converge, replace the
+  \c maxNotConvergedCells property by \c maxFractionNotConvergedCells. To obtain its value, divide the previous value by
+  the number of cells in the grid.
+- <b>Diffuse ionized gas.</b> The reemission of ionizing radiation is now either switched on or off, and the blend width
+  for the opacity and the lower limit on the line luminosity can no longer be configured. The tabulated opacity can be
+  used only with the tabulated temperature. The upgrade logs a warning if this affects your results.
+
+
+\section NewUpgradeInput Changes to input files
+
+<b>Import files for dust.</b> In SKIRT 9, you could import a metallicity and a temperature for a dust medium or a
+geometry. SKIRT then multiplied the mass by the metallicity, and ignored the mass above a maximum temperature. In SKIRT
+10, the import file must provide the resulting dust mass. To convert an existing file, use the command suggested by the
+upgrade procedure, for example:
+
+\verbatim
+pts convert_import_file galaxy.txt galaxy_dust.txt "x,y,z,h,mass,Z,T" "x,y,z,h,mass*Z" --maxTemperature 8000
+\endverbatim
+
+The upgraded \em ski file already refers to the name of the converted file given in the suggested command. SKIRT thus
+reports a missing file until you perform the conversion, rather than using the wrong dust mass.
+
+<b>Import files for gas and electrons.</b> The metallicity and the temperature are now listed after the velocity and the
+magnetic field, and the file must contain every quantity needed by the material mix. If the file header names all of the
+expected columns, SKIRT finds them regardless of their order (see \ref NewImportNames). If not, convert the file using
+the command suggested by the upgrade procedure, for example:
+
+\verbatim
+pts convert_import_file galaxy.txt galaxy_gas.txt "x,y,z,h,mass,T,vx,vy,vz" "x,y,z,h,mass,vx,vy,vz,T"
+pts convert_import_file galaxy.txt galaxy_gas.txt "x,y,z,h,mass,vx,vy,vz" "x,y,z,h,mass,vx,vy,vz,T=1e4"
+\endverbatim
+
+The first command moves the temperature to the end, and the second one adds a column with a constant temperature. Import
+files without a metallicity or a temperature don't need to be converted, unless the material mix requires one of these
+quantities. Import files for sources don't change.
+
+<b>Other text files with columns.</b> SKIRT now uses the column names in the header of all of your input files. Most
+existing files are read as before. However, SKIRT reports a fatal error if it must read a file in the order of its
+columns while one of the names shows that this order is wrong. It logs a warning if the header does not list the
+columns and their units.
+
+<b>Stored columns files.</b> The <tt>.scol</tt> file format is no longer supported. The following commands convert such
+a file to a text file. Change the filename in the \em ski file accordingly. For faster input, you can omit the second
+command, and let SKIRT read the HDF5 file directly (see \ref UserHdf5).
+
+\verbatim
+pts convert_to_hdf5 in/stars.scol
+pts convert_from_hdf5 in/stars.hdf5:stars.txt
+\endverbatim
+
+<b>Order of the values.</b> The rows in some input files and lists must be properly ordered (sorted). SKIRT 9 did not
+verify this, and could produce wrong results without a warning. SKIRT 10 reports a fatal error if the order is not as
+follows:
+
+| Input | Required order
+|-------|---------------
+| Wavelengths in a tabulated spectrum, wavelength distribution, or dust mix | Increasing or decreasing
+| Grain sizes in a tabulated size distribution | Increasing or decreasing
+| Axes of a stored table that you created yourself | Increasing
+| Initial level populations for the NonLTELineGasMix | A line for each cell, in the order of the cell index
+
+<b>Command line.</b> The option \c -d is removed.
 
 
 \section NewUpgradeResults Differences in the results
 
-In general, an upgraded simulation produces the same results as before. The most important exceptions are:
+Many simulations produce the same results as before, apart from the noise. The most important exceptions are listed
+below. Some of the corrections are also included in the latest version of SKIRT 9.
 
-- Dust emission changes by a few tenths of a percent in most models, and by up to 10 to 15 percent in models that absorb
-  most of their own dust emission (see \ref UserSelfHeating).
-- Quantities imported from smoothed particles, such as velocities and temperatures, are averaged in a more accurate way
-  where the particles overlap (see \ref NewImport).
+- <b>Dust emission.</b> The dust absorption no longer depends on the wavelength grid for the radiation field. As a
+  result, the dust emission changes by a few tenths of a percent in most models, and by more if this grid is coarse. In
+  models that absorb most of their own dust emission, it changes by up to 10 to 15 percent, because these simulations
+  now converge properly (see \ref UserSelfHeating). The number of iterations changes as well.
+- <b>Merged iterations.</b> Simulations with primary emission included in the secondary emission iterations now take
+  into account the heating of the dust by its own emission. This increases the dust emission in models that absorb a
+  substantial part of it.
+- <b>Smoothed particles.</b> Quantities imported from smoothed particles, such as velocities and temperatures, are
+  averaged in a more accurate way where the particles overlap (see \ref NewImportAverage).
+- <b>Diffuse ionized gas.</b> The line luminosities calculated by the DiffuseIonizedGasMix change because of several
+  improvements, including a more accurate balance between ionizations and recombinations.
+- <b>Spatial grids.</b> The tetrahedral grid no longer omits the last segment of each path, and the spherical and
+  cylindrical grids properly handle paths that just touch a cell boundary.
+- <b>Luminosities.</b> The luminosity of a tabulated spectrum is now correct if it is normalized in a band or wavelength
+  range that does not contain the complete spectrum. Averages over a broadband are calculated more accurately, which
+  changes the results by about 0.1 percent or less.
+- <b>Multiple processes or \em ski files.</b> Simulations performed by multiple processes, or with several \em ski files
+  in a single command, now reliably produce the same results as separate simulations in a single process, apart from the
+  noise.
+- <b>Cell numbers.</b> A tree grid loaded from a file, or constructed from a list of sites, now numbers its cells in a
+  different order. Don't combine output files with a value for each cell from SKIRT 9 and SKIRT 10.
 
 
 \section NewUpgradeCode Upgrade your own code
 
 If you have added your own classes to SKIRT, you will need to adjust them to the updated programming interfaces. The
-most important changes concern material mixes; see \ref DevMaterialMix. Also see \ref DevCoding for the coding
-guidelines, which now include the use of C++17.
+most important changes are:
 
-\note This page is under construction. Details on each of the changes will be added.
+- <b>Material mixes</b> list the quantities to be imported and the variables to be stored for each cell in a new way;
+  see \ref DevMaterialMix, and the documentation of the MaterialMix and StateVariableList classes.
+- <b>Tree policies</b> just determine whether a given node must be subdivided, while the grid constructs the tree; see
+  the TreePolicy class.
+- <b>Instruments</b> determine the pixel that detects a photon packet, and no longer calculate the extinction; see the
+  PeelOffInstrument class.
+- <b>Output files</b> are opened on behalf of a simulation item, and can be written to an HDF5 file; see the FilePaths
+  class.
+
+<b>Coding guidelines.</b> The guidelines in \ref DevCoding have been extended, and now include the use of C++17. If you
+wish to share your contribution with other SKIRT users, please make sure that your code follows these guidelines. They
+are enforced more strictly than before when a pull request is reviewed and merged (see \ref ContributingPullRequests).
 
 */

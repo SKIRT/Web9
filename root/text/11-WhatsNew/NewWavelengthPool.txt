@@ -3,15 +3,62 @@
 \page NewWavelengthPool Wavelength grid pool
 
 Many simulations need more than one wavelength grid for their output, for example a fine grid for spectra and a coarse
-grid for data cubes. In SKIRT 10, you can define these grids once in the \em wavelength \em grid \em pool, each with its
-own name, and refer to them by name in any number of instruments and probes. One of the grids in the pool can be
-designated as the default, which is used by the instruments and probes without a wavelength grid of their own.
+grid for data cubes. In SKIRT 10, you can define these grids once in the <b>wavelength grid pool</b>, each with its own
+name, and refer to them by name in any number of instruments and probes. One of the grids in the pool can be designated
+as the default, which is used by the instruments and probes without a wavelength grid of their own.
 
-The pool replaces the default wavelength grid of the instrument system. It is available from the Regular user level on.
-At the Basic level, each instrument or probe has its own wavelength grid.
+The pool replaces the default wavelength grid of the instrument system in SKIRT 9. The PTS command for upgrading \em ski
+files moves the existing default grid to the pool, and names it "default".
+
+
+\section NewWavelengthPoolUse Using the pool
+
+The following pool contains two wavelength grids. The first one is the default:
+
+\verbatim
+<wavelengthGridPool type="WavelengthGridPool">
+    <WavelengthGridPool defaultGridName="broad">
+        <wavelengthGrids type="NamedWavelengthGrid">
+            <NamedWavelengthGrid name="broad">
+                <wavelengthGrid type="WavelengthGrid">
+                    <LogWavelengthGrid minWavelength="0.1 micron" maxWavelength="1000 micron" numWavelengths="200"/>
+                </wavelengthGrid>
+            </NamedWavelengthGrid>
+            <NamedWavelengthGrid name="optical">
+                <wavelengthGrid type="WavelengthGrid">
+                    <LinWavelengthGrid minWavelength="0.4 micron" maxWavelength="0.7 micron" numWavelengths="20"/>
+                </wavelengthGrid>
+            </NamedWavelengthGrid>
+        </wavelengthGrids>
+    </WavelengthGridPool>
+</wavelengthGridPool>
+\endverbatim
+
+An instrument or probe without a wavelength grid uses the default grid. To select another grid in the pool, configure a
+ReferenceWavelengthGrid with the name of that grid:
+
+\verbatim
+<FrameInstrument instrumentName="face" distance="10 Mpc" fieldOfViewX="40 kpc" fieldOfViewY="40 kpc">
+    <wavelengthGrid type="WavelengthGrid">
+        <ReferenceWavelengthGrid name="optical"/>
+    </wavelengthGrid>
+</FrameInstrument>
+\endverbatim
+
+An instrument or probe can still have its own wavelength grid, which does not need to be in the pool.
+
+
+\section NewWavelengthPoolRules Good to know
+
+- If you don't designate a default, each instrument or probe that needs a wavelength grid must have its own grid or
+  refer to one in the pool. SKIRT asks for it while you configure the simulation.
+- The pool is available for simulations with a range of wavelengths, from the Regular user level on. At the Basic level,
+  each instrument or probe has its own wavelength grid.
+- The wavelength grids for the radiation field and for the dust emission are not part of the pool. They are still
+  configured separately.
+- SKIRT reports a fatal error if two grids in the pool have the same name, or if an instrument or probe refers to a name
+  that is not in the pool. The message lists the available names.
 
 For more information on wavelength grids, see \ref UserWaveGrids and \ref UserWaveConfigure.
-
-\note This page is under construction.
 
 */

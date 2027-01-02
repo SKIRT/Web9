@@ -2,17 +2,68 @@
 
 \page NewOther Other improvements
 
-- <b>Faster dust emission.</b> The calculation of the dust emission is 2.5 to 3 times faster.
-- <b>History probe.</b> The HistoryProbe records the convergence of a simulation, iteration by iteration.
-- <b>Checks on input files.</b> SKIRT verifies the order of the values in tabulated input, warns if the header of a file
-  does not list its columns and units, and reports mistakes with clearer messages.
-- <b>Checks on the configuration.</b> SKIRT warns if several output files would have the same name, or if a significant
-  part of the luminosity of an imported source lies outside the spatial grid.
-- <b>Resonant scattering.</b> The options for Lyman-alpha line transfer now also apply to other resonant lines, such as
-  those of hydrogen- and helium-like ions at X-ray wavelengths.
-- <b>Shorter questions.</b> The descriptions shown while configuring a simulation have been shortened and made
-  consistent.
+This page lists improvements that apply to many simulations, in addition to the features described on the other pages.
 
-\note This page is under construction.
+- \ref NewOtherSpeed
+- \ref NewOtherHistory
+- \ref NewOtherChecks
+- \ref NewOtherLines
+- \ref NewOtherPTS
+
+
+\section NewOtherSpeed Faster simulations
+
+In addition to the faster tree-based grids (see \ref NewTreeGrids):
+
+- <b>Dust emission.</b> The calculation of the dust emission is 2.5 to 3 times faster.
+- <b>Division of the work.</b> SKIRT divides the work more evenly between threads and processes. This matters most if
+  some photon packets take much longer than others, as in media with a very high optical depth.
+- <b>Instruments.</b> SKIRT automatically combines the calculations for instruments with the same line of sight, in
+  whatever order you list them.
+- <b>Clumpy torus.</b> Photon packets cross a ClumpySphericalSpatialGrid about 1.6 times faster.
+- <b>Output for each cell.</b> Probes that write a value for each spatial cell now use all threads and processes. This
+  can save hours for the dust emission spectra in a large grid.
+
+
+\section NewOtherHistory Following the convergence
+
+The new HistoryProbe shows how a simulation with iterations converges (see \ref UserIterations). It writes a text file
+with a line for each iteration, and with columns for the number of photon packets, the convergence criteria, the
+absorbed and emitted dust luminosity, and other quantities that depend on the model. Simulations that iterate over both
+primary and secondary emission produce a file for each of these loops.
+
+The probe updates the file after each iteration, so that you can follow the progress of a long simulation. It also helps
+to find out which of the criteria keeps a simulation from converging.
+
+
+\section NewOtherChecks Checks on input and configuration
+
+SKIRT detects more mistakes before you lose time on a simulation:
+
+- It verifies the order of the values in tabulated input, and the order of the columns in text files (see \ref
+  NewUpgradeInput).
+- It warns if the header of a text file does not list its columns and units.
+- It warns if several output files would have the same name.
+- It warns if more than 10 percent of the luminosity of an imported source lies outside the spatial grid. This often
+  means that the imported data has the wrong units or a shifted origin.
+
+In addition, the descriptions shown while configuring a simulation have been shortened and made consistent.
+
+
+\section NewOtherLines Resonant scattering
+
+The options for Lyman-alpha line transfer now also apply to other resonant lines, such as those of hydrogen- and
+helium-like ions at X-ray wavelengths. This includes the technique that accelerates the calculation for media with a
+high optical depth in the line. See the ResonanceOptions class, and the XRayIonicGasMix class for the supported ions.
+
+
+\section NewOtherPTS Python toolkit
+
+- PTS reads the SKIRT output from an HDF5 file in the same way as from regular files, and converts files from one format
+  to the other (see \ref UserHdf5).
+- New commands upgrade your import files (see \ref NewUpgradeInput), and plot the output of the new escape instruments
+  (see \ref UserEscape).
+- The calculation of broadband fluxes and RGB images from a data cube can take into account the width of the wavelength
+  bins, which is more accurate for spectra with emission lines.
 
 */
