@@ -57,6 +57,10 @@ variables defined by Doxygen, and it is documented in the file itself. After upg
 verify that these files still work as intended. The frozen pages for SKIRT 9 and PTS 9 include their own copy of the
 previous design.
 
+The icon shown in the browser tab (\c SkirtIcon.svg) is the same as the one used by WebMakeUp. The file \c favicon.ico
+contains the same icon in the format that browsers look for in the root directory of a web site. It is used for pages
+that do not specify an icon, such as the frozen pages for SKIRT 9 and PTS 9.
+
 The script always builds the complete web site. The contents of the staging area can thus be removed at any time.
 
 For more information, refer to the documentation and implementation of the \c stageWebSite.sh shell script.

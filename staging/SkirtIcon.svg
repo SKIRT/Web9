@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>SKIRT</title>
+  <rect width="64" height="64" rx="12" fill="#fff"/>
+  <path d="M7 60C12 22 21 5 32 5S51 17 59 44" fill="none" stroke="#5d9167" stroke-width="4" stroke-linecap="round"/>
+  <path d="M17 18H56M17 34H48M6 50H48" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <path d="M14 15H25V37H14ZM40 31H51V53H40Z" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+</svg>
