@@ -30,8 +30,8 @@ the GitHub server with various operating system and compiler combinations. These
 that the code still works on multiple systems. However, it is obviously not feasible to include all possible compiler
 and system combinations. Furthermore, these actions don't include the MPI and MakeUp build options.
 
-For more information, look inside the hidden \c .github/workflows directory in the SKIRT repository and refer to the
-GitHub documentation.
+For more information, look inside the hidden <tt>.github/workflows</tt> directory in the SKIRT repository and refer to
+the GitHub documentation.
 
 ## Local virtual machines
 

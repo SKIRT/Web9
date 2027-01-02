@@ -378,8 +378,8 @@ Guard a division against a divisor that can be zero for valid input. Even if thi
 it may happen for a symmetric model, for a model with a single spatial cell, or for a cell without any material. There
 are two typical cases:
 
- - A bin index calculated as \c (x-min)/(max-min), when all values are equal, so that \c max equals \c min. In this
-   case, assign all values to the first bin.
+ - A bin index calculated as <tt>(x-min)/(max-min)</tt>, when all values are equal, so that \c max equals \c min. In
+   this case, assign all values to the first bin.
 
  - A weighted average, or a set of weights normalized to unity, when the sum of the weights is zero. In this case, use a
    value of zero, or another value that is meaningful in the given context.

@@ -48,7 +48,7 @@ A graphical installer is available for most platforms (Linux, macOS, Windows). B
 [SAOImage DS9 download page](http://ds9.si.edu/site/Download.html) and select the appropriate operating system version.
 Once the installer has been downloaded, launch it and follow the instructions.
 
-For example, on macOS, double click the downloaded \c .dmg file, and in the displayed window, drag the \c
+For example, on macOS, double click the downloaded <tt>.dmg</tt> file, and in the displayed window, drag the \c
 SAOImageDS9.app icon to the Applications folder.
 
 */

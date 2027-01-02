@@ -32,9 +32,9 @@ file that you opened. Safari and Firefox download the file.
 
 \section WebMakeUpSchema Using another SKIRT version
 
-The questions and options are defined by a \em schema, a file with the \c .smile filename extension that is generated
-from the SKIRT code. If you use an older version of SKIRT, or if you added your own features to the code, you can
-generate the schema for that version and use it in WebMakeUp:
+The questions and options are defined by a \em schema, a file with the <tt>.smile</tt> filename extension that is
+generated from the SKIRT code. If you use an older version of SKIRT, or if you added your own features to the code, you
+can generate the schema for that version and use it in WebMakeUp:
 
 - Enter the command <tt>skirt -x</tt>. SKIRT writes the file \c skirt.smile to the current directory.
 - In the opening pane of WebMakeUp, select <b>Custom</b>, press <b>Upload schema</b>, and select this file.

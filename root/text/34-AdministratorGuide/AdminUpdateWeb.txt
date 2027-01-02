@@ -17,8 +17,8 @@ The script first executes Python programs to automatically generate Doxygen inpu
 from other sources:
 
 - The web pages in the Publications section are derived from the publications database, a manually edited text file
-listing the known publications related to SKIRT. This procedure also verifies that the corresponding \c .pdf and \c
-.png files are present in the designated directory (see the "Data Files" subsection below).
+listing the known publications related to SKIRT. This procedure also verifies that the corresponding <tt>.pdf</tt> and
+<tt>.png</tt> files are present in the designated directory (see the "Data Files" subsection below).
 
 - The ski file reference in the documentation section is derived from the SMILE schema produced by the SKIRT build
 procedure (see \ref AdminUpdateSKIRT).
@@ -31,9 +31,9 @@ The script then invokes Doxygen (see \ref AdminTools) to generate HTML pages fro
 - The text and image files in the \c ~/SKIRT/Web9/git/root directory, comprising the main body of the web site.
 This includes the community section and the various guides (installation, user, developer, administrator).
 
-- The C++ \c .hpp header files in the SKIRT9 repository, leading to the SKIRT reference documentation.
+- The C++ <tt>.hpp</tt> header files in the SKIRT9 repository, leading to the SKIRT reference documentation.
 
-- The Python \c .py source code in the PTS9 repository, leading to the PTS reference documentation.
+- The Python <tt>.py</tt> source code in the PTS9 repository, leading to the PTS reference documentation.
 
 Finally, the script downloads the MathJax files, if the version specified in the script is not already present in the
 staging area. This javascript code is used for displaying formulas on the web site. Because of the size restrictions on
@@ -64,8 +64,9 @@ For more information, refer to the documentation and implementation of the \c st
 ### Data files
 
 The files offered for download by links on the web site are hosted on the Ghent University data file server (see \ref
-AdminPresence). File types include \c .txt, \c .pdf, \c .ski, \c .png and \c .stab. These files are created or located
-through manual procedures and assembled in one of the subdirectories of the \c ~/SKIRT/ResourcesC directory.
+AdminPresence). File types include <tt>.txt</tt>, <tt>.pdf</tt>, <tt>.ski</tt>, <tt>.png</tt>
+and <tt>.stab</tt>. These files are created or located through manual procedures and assembled in one of the
+subdirectories of the \c ~/SKIRT/ResourcesC directory.
 
 - Benchmarks: files offered for download by the Benchmark pages in the Community section of the web site.
 - Publications: files offered for download by the Publication pages in the Community section of the web site.
